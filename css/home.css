@@ -186,17 +186,20 @@
 
   .works__aside {
     padding-right: 0;
-    padding-bottom: 2.5rem;
     border-right: 0;
-    border-bottom: 1px solid var(--color-border);
   }
 
   .works__nav {
     position: static;
   }
 
+  /* Only the heading is shown above the cards on smaller screens */
+  .works__list {
+    display: none;
+  }
+
   .works__cards {
-    padding-top: 2.5rem;
+    padding-top: 1.5rem;
     padding-left: 0;
   }
 
