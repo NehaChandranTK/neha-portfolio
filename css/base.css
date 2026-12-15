@@ -69,7 +69,7 @@ a {
 
 strong,
 b {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
 }
 
 :focus-visible {
@@ -164,6 +164,7 @@ b {
 
 .section-label {
   font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
   line-height: var(--leading-lg);
 }
 

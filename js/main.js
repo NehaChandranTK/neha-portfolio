@@ -2,7 +2,7 @@
    Homepage enhancements
    The page works without JavaScript; these only add:
    1. Highlighting the Selected works list item for the card in view.
-   2. Moving the "View case study" button with the cursor over a card image.
+   2. Moving the "View case study" button smoothly with the cursor over a card image.
    ========================================================================== */
 
 (function () {
@@ -73,41 +73,90 @@
 
   function initCardCursor() {
     var cards = document.querySelectorAll("[data-work-card]");
+    var EASE = 0.18; // share of the remaining distance covered each frame
 
     Array.prototype.forEach.call(cards, function (card) {
       var media = card.querySelector(".work-card__media");
       var cta = card.querySelector(".work-card__cta");
       if (!media || !cta) return;
 
-      function reset() {
-        media.style.removeProperty("--cta-x");
-        media.style.removeProperty("--cta-y");
+      var current = null; // { x, y } where the button is drawn
+      var target = null;  // { x, y } where the button is heading
+      var frame = null;
+
+      function centre() {
+        return { x: media.offsetWidth / 2, y: media.offsetHeight / 2 };
       }
 
-      card.addEventListener("pointermove", function (event) {
-        if (!finePointer.matches || reducedMotion.matches) return;
+      function draw() {
+        media.style.setProperty("--cta-x", current.x + "px");
+        media.style.setProperty("--cta-y", current.y + "px");
+      }
 
+      // Glide the button towards the cursor instead of jumping to it
+      function step() {
+        current.x += (target.x - current.x) * EASE;
+        current.y += (target.y - current.y) * EASE;
+        draw();
+        if (Math.abs(target.x - current.x) > 0.5 || Math.abs(target.y - current.y) > 0.5) {
+          frame = window.requestAnimationFrame(step);
+        } else {
+          current = { x: target.x, y: target.y };
+          draw();
+          frame = null;
+        }
+      }
+
+      function moveTo(point, snap) {
+        target = point;
+        if (snap || !current) {
+          current = { x: point.x, y: point.y };
+          draw();
+          return;
+        }
+        if (!frame) frame = window.requestAnimationFrame(step);
+      }
+
+      function pointFrom(event) {
         var rect = media.getBoundingClientRect();
         var x = event.clientX - rect.left;
         var y = event.clientY - rect.top;
-        var inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
-
-        if (!inside) {
-          reset();
-          return;
-        }
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) return centre();
 
         // Keep the whole button inside the image
         var halfW = cta.offsetWidth / 2 + 8;
         var halfH = cta.offsetHeight / 2 + 8;
-        x = Math.min(Math.max(x, halfW), rect.width - halfW);
-        y = Math.min(Math.max(y, halfH), rect.height - halfH);
+        return {
+          x: Math.min(Math.max(x, halfW), rect.width - halfW),
+          y: Math.min(Math.max(y, halfH), rect.height - halfH)
+        };
+      }
 
-        media.style.setProperty("--cta-x", x + "px");
-        media.style.setProperty("--cta-y", y + "px");
+      function enabled() {
+        return finePointer.matches && !reducedMotion.matches;
+      }
+
+      // Start where the cursor enters, so the button fades in under it
+      card.addEventListener("pointerenter", function (event) {
+        if (enabled()) moveTo(pointFrom(event), true);
       });
 
-      card.addEventListener("pointerleave", reset);
+      card.addEventListener("pointermove", function (event) {
+        if (enabled()) moveTo(pointFrom(event), false);
+      });
+
+      // Leave the button where it is while it fades out, then reset
+      card.addEventListener("pointerleave", function () {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = null;
+        current = null;
+        window.setTimeout(function () {
+          if (!card.matches(":hover")) {
+            media.style.removeProperty("--cta-x");
+            media.style.removeProperty("--cta-y");
+          }
+        }, 450);
+      });
     });
   }
 

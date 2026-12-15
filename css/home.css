@@ -36,6 +36,7 @@
 .hero__title {
   margin-top: 1.125rem;     /* 18px */
   font-size: var(--text-display);
+  font-weight: var(--font-weight-medium);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-tighter);
 }
@@ -153,6 +154,10 @@
   color: var(--color-text);
 }
 
+.works__link[aria-current="true"] .works__name {
+  font-weight: var(--font-weight-medium);
+}
+
 @media (hover: hover) {
   .works__link:hover {
     color: var(--color-text);
@@ -245,8 +250,11 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity var(--duration-fast) ease;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.45s var(--ease-out);
+  will-change: transform, opacity;
 }
 
 .work-card__cta svg {
@@ -256,11 +264,13 @@
 
 .work-card:focus-within .work-card__cta {
   opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 @media (hover: hover) {
   .work-card:hover .work-card__cta {
     opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -274,6 +284,7 @@
 .work-card__title {
   margin-top: 0.625rem;     /* 10px */
   font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
   line-height: var(--leading-xl);
   letter-spacing: var(--tracking-tight);
 }
@@ -343,14 +354,7 @@
   border-radius: var(--radius-md);
 }
 
-.about__heading {
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: var(--tracking-tight);
-}
-
 .about__body {
-  margin-top: 0.875rem;     /* 14px */
   max-width: 43.5rem;       /* 696px text box, matches the design's line breaks */
   font-size: var(--text-about);
   line-height: var(--leading-relaxed);

@@ -31,7 +31,7 @@
 }
 
 .site-header__logo {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   white-space: nowrap;
 }
 
@@ -75,6 +75,7 @@
 
 .site-footer__heading {
   font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
   line-height: var(--leading-xl);
   letter-spacing: var(--tracking-tight);
 }
