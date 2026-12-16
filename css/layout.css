@@ -45,14 +45,110 @@
   white-space: nowrap;
 }
 
+/* Very small screens without JavaScript: keep the inline links on one line */
 @media (max-width: 24.9375rem) {
-  .site-header__inner,
-  .site-nav__list {
+  html:not(.js) .site-header__inner,
+  html:not(.js) .site-nav__list {
     gap: 0.75rem;
   }
 
-  .site-header__inner {
+  html:not(.js) .site-header__inner {
     font-size: var(--text-sm);
+  }
+}
+
+/* Menu button: only shown on mobile, and only when JavaScript runs */
+.menu-toggle {
+  display: none;
+}
+
+.menu-overlay {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile menu (below 768px)
+   Without JavaScript the links stay inline in the header.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 47.9375rem) {
+  .js .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;         /* 44px tap area around the 24px icon */
+    height: 2.75rem;
+    margin-right: -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .menu-toggle__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .menu-toggle[aria-expanded="false"] .menu-toggle__icon--close,
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon--open {
+    display: none;
+  }
+
+  /* The nav becomes a panel that drops down below the header bar */
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    min-height: 22.6875rem;  /* 363px panel, as designed */
+    margin-top: 1px;         /* keeps the header's bottom border visible */
+    padding-inline: var(--gutter);
+    background-color: var(--color-bg);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .js .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .js .site-nav__list li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .js .site-nav__link {
+    display: block;
+    padding: 1rem 0 0.9375rem; /* 56px rows including the divider */
+  }
+
+  .js .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    background-color: var(--color-overlay);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .site-header.is-menu-open .site-nav,
+  .site-header.is-menu-open .menu-overlay {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
   }
 }
 

@@ -1,0 +1,666 @@
+/* ==========================================================================
+   Case study pages
+   Layout, sticky section list and content blocks, measured from the
+   1440px Jawhara design. Written to be reused by the other case studies.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Two column layout: section list on the left, content on the right
+   -------------------------------------------------------------------------- */
+
+.cs-layout {
+  display: grid;
+  grid-template-columns: clamp(15rem, 22.2222vw, 20rem) minmax(0, 1fr); /* 320px at 1440 */
+}
+
+/* The first layout (the case study itself) ends with a full-width divider */
+main > .container > .cs-layout {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Left column: stretches the full height of the case study so the sticky
+   block inside it stops where the content ends. */
+.cs-aside {
+  padding-top: 2.6875rem;   /* 43px below the header */
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.cs-aside__inner {
+  position: sticky;
+  top: calc(var(--header-height) + 2.6875rem);
+}
+
+.cs-back .text-link__icon {
+  width: 1.25rem;           /* 20px arrow, as designed */
+  height: 1.25rem;
+}
+
+.cs-nav {
+  margin-top: 2.5rem;       /* 40px */
+}
+
+.cs-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;            /* 34px row pitch */
+}
+
+.cs-nav__link {
+  display: grid;
+  grid-template-columns: 1.875rem minmax(0, 1fr);
+  align-items: baseline;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.cs-nav__number {
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+.cs-nav__name {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-fast) ease;
+}
+
+.cs-nav__link[aria-current="true"] {
+  color: var(--color-text);
+}
+
+.cs-nav__link[aria-current="true"] .cs-nav__name {
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .cs-nav__link:hover {
+    color: var(--color-text);
+  }
+
+  .cs-nav__link:hover .cs-nav__name {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Right column */
+.cs-main {
+  min-width: 0;
+  padding: 2.6875rem 0 5rem 3.125rem; /* content starts 50px after the divider */
+}
+
+/* --------------------------------------------------------------------------
+   Intro: title, project details, hero image
+   -------------------------------------------------------------------------- */
+
+.cs-title {
+  padding-right: calc(100% - 44rem); /* text wraps at 704px, the divider runs full width */
+  padding-bottom: 1.4375rem; /* 23px above the divider */
+  border-bottom: 1px solid var(--color-border);
+  font-size: 2.25rem;       /* 36px */
+  font-weight: var(--font-weight-medium);
+  line-height: 2.875rem;    /* 46px */
+  letter-spacing: var(--tracking-tighter);
+}
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  row-gap: 1.25rem;
+  padding-top: 1.4375rem;
+}
+
+.cs-meta dd {
+  margin-top: 0.3125rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sections and text
+   -------------------------------------------------------------------------- */
+
+.cs-section,
+.cs-feature {
+  margin-top: 2.8125rem;    /* 45px */
+  scroll-margin-top: 2.5rem; /* added to the header offset set on html */
+}
+
+.cs-section:focus {
+  outline: none;
+}
+
+.cs-heading {
+  margin-bottom: 0.8125rem; /* 13px */
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Headings followed directly by an image sit a little further away */
+.cs-heading--media {
+  margin-bottom: 1.75rem;
+}
+
+.cs-text {
+  max-width: 55rem;
+}
+
+.cs-text--large {
+  font-size: var(--text-about);
+  line-height: 1.8125rem;   /* 29px */
+}
+
+.cs-focus-title {
+  margin-top: 1.5rem;
+}
+
+.cs-bullets {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+/* Small uppercase labels inside sections */
+.cs-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.cs-label--accent {
+  color: var(--color-accent-slate);
+}
+
+/* --------------------------------------------------------------------------
+   Figures
+   -------------------------------------------------------------------------- */
+
+.cs-figure,
+.cs-figure-pair {
+  max-width: 55rem;         /* 880px */
+}
+
+.cs-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.cs-figure--hero {
+  margin-top: 2.5rem;
+}
+
+.cs-figure--after-text {
+  margin-top: 2rem;
+}
+
+.cs-figure--screen {
+  margin-top: 2.5rem;
+}
+
+/* Grey or tinted panels exported with the image */
+.cs-panel {
+  border-radius: var(--radius-md);
+}
+
+/* Rounded browser frame around desktop screenshots */
+.cs-frame {
+  overflow: hidden;
+  border: 1.5px solid var(--color-accent-slate);
+  border-radius: var(--radius-frame);
+}
+
+.cs-frame--light {
+  border-color: var(--color-border);
+}
+
+.cs-caption {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-text-secondary);
+}
+
+.cs-figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Challenge cards
+   -------------------------------------------------------------------------- */
+
+.cs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 55rem;
+  margin-top: 2rem;
+}
+
+.cs-card {
+  min-height: 14.75rem;     /* 236px */
+  padding: 1.75rem 1.375rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-blue);
+}
+
+.cs-card__number {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-accent-indigo);
+}
+
+.cs-card__title {
+  margin-top: 1.375rem;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.75rem;
+}
+
+.cs-card__text {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Competitor analysis
+   -------------------------------------------------------------------------- */
+
+.cs-lead {
+  font-size: var(--text-about);
+  line-height: 1.75rem;     /* 28px */
+}
+
+/* Three lists side by side. Rows line up across the columns, so the lists
+   share one grid that fills column by column. */
+.cs-findings {
+  display: grid;
+  grid-template-columns: 18.4375rem 18.4375rem minmax(0, 1fr); /* 295px column pitch */
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  max-width: 50rem;         /* 800px */
+  margin-top: 2.5rem;
+}
+
+.cs-findings__col,
+.cs-findings__list {
+  display: contents;
+}
+
+.cs-findings .cs-label {
+  padding-bottom: 0.75rem;
+}
+
+.cs-findings__list li {
+  padding: 0.5rem 3.5rem 0.5rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-text-secondary);
+}
+
+.cs-findings__col:last-child li {
+  padding-right: 0;
+}
+
+.cs-findings__list li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cs-decisions-title {
+  margin-top: 2.875rem;
+}
+
+.cs-decisions {
+  max-width: 55rem;
+  margin-top: 1.375rem;
+}
+
+.cs-decisions__head,
+.cs-decisions__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+}
+
+.cs-decisions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.cs-decisions__row dt,
+.cs-decisions__row dd {
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+.cs-decisions__row dt {
+  background-color: var(--color-surface-muted);
+}
+
+.cs-decisions__row dd {
+  background-color: var(--color-surface-blue);
+}
+
+/* --------------------------------------------------------------------------
+   Personas
+   -------------------------------------------------------------------------- */
+
+.cs-personas-title {
+  margin-top: 2.5rem;
+  color: var(--color-text-muted);
+}
+
+.cs-personas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 55rem;
+  margin-top: 1.8125rem;
+}
+
+.cs-persona {
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cs-persona__photo {
+  width: 3.125rem;          /* 50px */
+  height: 3.125rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cs-persona__name {
+  margin-top: 0.9375rem;
+}
+
+.cs-persona__title {
+  margin-top: 1rem;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.75rem;
+}
+
+.cs-persona__text,
+.cs-persona__outcome {
+  max-width: 22.5rem;       /* matches the design's line breaks */
+}
+
+.cs-persona__text {
+  margin-top: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.cs-persona__needs {
+  margin-top: 0.875rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-accent-orange);
+}
+
+.cs-persona__outcome {
+  margin-top: 0.875rem;
+  color: var(--color-accent-green);
+}
+
+/* --------------------------------------------------------------------------
+   Impact
+   -------------------------------------------------------------------------- */
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 55rem;
+  margin-top: 2rem;
+}
+
+.cs-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 1.125rem 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-slate);
+}
+
+.cs-stat__value {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: 2.25rem;
+  letter-spacing: var(--tracking-tight);
+}
+
+.cs-stat__label {
+  margin-top: 0.125rem;
+  max-width: 14.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Next case study
+   -------------------------------------------------------------------------- */
+
+.cs-layout--next .cs-next__card {
+  margin: 3.125rem 0 3.125rem 3.125rem;
+}
+
+.cs-next__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 55rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.cs-next__label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.cs-next__title {
+  margin-top: 0.25rem;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* The title link covers the whole card */
+.cs-next__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.cs-next__link:focus-visible {
+  outline: none;
+}
+
+.cs-next__link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.cs-next__desc {
+  max-width: 37rem;
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+}
+
+/* Black pill, same style as the homepage "View case study" button */
+.cs-next__cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.875rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cs-next__cta svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Laptop and below
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 89.9375rem) {
+  .cs-meta {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet and below: one column, no section list
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 63.9375rem) {
+  .cs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-aside {
+    padding: var(--section-space) 0 0;
+    border-right: 0;
+  }
+
+  .cs-aside__inner {
+    position: static;
+  }
+
+  .cs-nav,
+  .cs-layout--next .cs-aside {
+    display: none;
+  }
+
+  .cs-main {
+    padding: 2rem 0 var(--section-space-end);
+  }
+
+  .cs-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cs-cards,
+  .cs-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-figure-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .cs-layout--next .cs-next__card {
+    margin: var(--section-space) 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 47.9375rem) {
+  .cs-title {
+    font-size: 1.75rem;     /* 28px */
+    line-height: 2.25rem;
+  }
+
+  .cs-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-section,
+  .cs-feature {
+    margin-top: 2.5rem;
+  }
+
+  .cs-heading--media {
+    margin-bottom: 1.25rem;
+  }
+
+  .cs-text--large,
+  .cs-lead {
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+  }
+
+  .cs-cards,
+  .cs-stats,
+  .cs-personas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-card {
+    min-height: 0;
+  }
+
+  .cs-findings {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .cs-findings__col + .cs-findings__col .cs-label {
+    margin-top: 1.5rem;
+  }
+
+  .cs-findings__list li {
+    padding-right: 0;
+  }
+
+  .cs-decisions__row dt,
+  .cs-decisions__row dd {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .cs-frame {
+    border-radius: 0.75rem;
+  }
+
+  .cs-next__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}

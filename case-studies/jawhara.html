@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jawhara: Jewellery e-commerce experience redesign | Neha Chandran T K</title>
+  <meta name="description" content="Case study: the digital transformation of Jawhara Jewellery, a luxury jewellery brand in the UAE. User research, competitor analysis, information architecture and the redesigned e-commerce experience.">
+  <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +14,22 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/placeholder.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+
+  <script src="../js/main.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" data-site-header>
     <div class="container site-header__inner">
       <a class="site-header__logo" href="../index.html">Neha Chandran T K</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z" fill="currentColor"/></svg>
+        <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
           <li><a class="site-nav__link link-underline" href="../index.html#work">Work</a></li>
           <li><a class="site-nav__link link-underline" href="../about.html">About</a></li>
@@ -28,19 +37,351 @@
         </ul>
       </nav>
     </div>
+    <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
+  <main id="main">
     <div class="container">
-      <p class="eyebrow">Case study</p>
-      <h1 class="placeholder__title">Jawhara: Jewellery e-commerce experience redesign</h1>
-      <p class="placeholder__text">This case study is coming soon.</p>
-      <a class="text-link placeholder__back" href="../index.html#work-jawhara">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to selected works</span>
-      </a>
+      <div class="cs-layout">
+        <!-- Left column: back link and the sticky list of sections -->
+        <div class="cs-aside">
+          <div class="cs-aside__inner">
+            <a class="text-link cs-back" href="../index.html#work">
+              <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="text-link__label">Back to work</span>
+            </a>
+            <nav class="cs-nav" aria-label="Case study sections">
+              <ol class="cs-nav__list">
+                <li><a class="cs-nav__link" href="#context" data-section-link aria-current="true"><span class="cs-nav__number">01</span><span class="cs-nav__name">Context</span></a></li>
+                <li><a class="cs-nav__link" href="#my-role" data-section-link><span class="cs-nav__number">02</span><span class="cs-nav__name">My role</span></a></li>
+                <li><a class="cs-nav__link" href="#goals" data-section-link><span class="cs-nav__number">03</span><span class="cs-nav__name">Goals</span></a></li>
+                <li><a class="cs-nav__link" href="#challenges" data-section-link><span class="cs-nav__number">04</span><span class="cs-nav__name">Challenges</span></a></li>
+                <li><a class="cs-nav__link" href="#competitor-analysis" data-section-link><span class="cs-nav__number">05</span><span class="cs-nav__name">Competitor analysis</span></a></li>
+                <li><a class="cs-nav__link" href="#user-research" data-section-link><span class="cs-nav__number">06</span><span class="cs-nav__name">User research</span></a></li>
+                <li><a class="cs-nav__link" href="#information-architecture" data-section-link><span class="cs-nav__number">07</span><span class="cs-nav__name">Information Architecture</span></a></li>
+                <li><a class="cs-nav__link" href="#user-flow" data-section-link><span class="cs-nav__number">08</span><span class="cs-nav__name">User flow</span></a></li>
+                <li><a class="cs-nav__link" href="#wireframing" data-section-link><span class="cs-nav__number">09</span><span class="cs-nav__name">Wireframing</span></a></li>
+                <li><a class="cs-nav__link" href="#what-i-built" data-section-link><span class="cs-nav__number">10</span><span class="cs-nav__name">What I built</span></a></li>
+                <li><a class="cs-nav__link" href="#impact" data-section-link><span class="cs-nav__number">11</span><span class="cs-nav__name">The impact</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right column: the case study -->
+        <article class="cs-main" aria-labelledby="cs-title">
+          <header class="cs-intro">
+            <h1 class="cs-title" id="cs-title">The digital transformation of a renowned jewellery brand in the UAE</h1>
+            <dl class="cs-meta">
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Role</dt>
+                <dd>UI/UX Designer</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Client</dt>
+                <dd>Jawhara Jewellery</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Timeline</dt>
+                <dd>20 weeks</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Year</dt>
+                <dd>2024</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Services</dt>
+                <dd>Research, UI Design</dd>
+              </div>
+            </dl>
+            <figure class="cs-figure cs-figure--hero">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/jawhara/hero.png" srcset="../assets/images/jawhara/hero-1320.webp 1320w, ../assets/images/jawhara/hero.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="2013" alt="Redesigned Jawhara Jewellery homepage in a browser window, with the hero banner Experience versatile earrings and the Shop by category section" fetchpriority="high">
+              </div>
+            </figure>
+          </header>
+
+          <section class="cs-section" id="context" aria-labelledby="context-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="context-title">Context</h2>
+            <p class="cs-text">This case study details the redesign of an Ecommerce website for a renowned jewellery brand based in the UAE. Jawhara Jewellery, a globally recognized luxury brand, has symbolized elegance and sophistication since 1907. Known for its high-end jewellery and exceptional craftsmanship, the brand recognized the necessity to adapt to the increasing trend of online shopping.</p>
+          </section>
+
+          <section class="cs-section" id="my-role" aria-labelledby="my-role-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="my-role-title">My role</h2>
+            <p class="cs-text">UI/UX designer, handling user research, competitor analysis and the redesign of the website experience in Figma.</p>
+          </section>
+
+          <section class="cs-section" id="goals" aria-labelledby="goals-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="goals-title">Goals</h2>
+            <p class="cs-text">Our primary goal was to create an Ecommerce platform reflecting the luxury and elegance of Jawhara’s offline stores, ensuring a seamless, engaging online shopping experience. This project was not merely about building a website; it was about transforming the way the brand connects with its customers online.</p>
+          </section>
+
+          <section class="cs-section" id="challenges" aria-labelledby="challenges-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="challenges-title">Challenges</h2>
+            <p class="cs-text">The following are the challenges we faced during the designing of this website:</p>
+            <ol class="cs-cards">
+              <li class="cs-card cs-card--challenge">
+                <p class="cs-card__number" aria-hidden="true">01</p>
+                <h3 class="cs-card__title">Brand Consistency</h3>
+                <p class="cs-card__text">Ensuring the online platform captured the luxury and exclusivity synonymous with Jawhara's physical stores.</p>
+              </li>
+              <li class="cs-card cs-card--challenge">
+                <p class="cs-card__number" aria-hidden="true">02</p>
+                <h3 class="cs-card__title">User Experience (UX)</h3>
+                <p class="cs-card__text">Creating an intuitive online shopping experience that meets customer expectations.</p>
+              </li>
+              <li class="cs-card cs-card--challenge">
+                <p class="cs-card__number" aria-hidden="true">03</p>
+                <h3 class="cs-card__title">Mobile Optimization</h3>
+                <p class="cs-card__text">Developing a highly responsive platform for the growing number of mobile shoppers.</p>
+              </li>
+              <li class="cs-card cs-card--challenge">
+                <p class="cs-card__number" aria-hidden="true">04</p>
+                <h3 class="cs-card__title">Personalization</h3>
+                <p class="cs-card__text">Implementing an AR Try-On feature to allow customers to virtually try on jewellery before purchasing.</p>
+              </li>
+              <li class="cs-card cs-card--challenge">
+                <p class="cs-card__number" aria-hidden="true">05</p>
+                <h3 class="cs-card__title">Privacy &amp; Security</h3>
+                <p class="cs-card__text">Ensuring customer safety regarding personal and financial information during transactions.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="competitor-analysis" aria-labelledby="competitor-analysis-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="competitor-analysis-title">Competitor analysis</h2>
+            <div class="cs-lead">
+              <p>9 jewellery brands, global and GCC</p>
+              <p>Mejuri · Damas · Cara · Malabar · Cartier · Joy Alukkas · Tanishq · Swarovski · Tiffany</p>
+            </div>
+
+            <div class="cs-findings">
+              <div class="cs-findings__col">
+                <h3 class="cs-label">What works</h3>
+                <ul class="cs-findings__list" role="list">
+                  <li>Adding to bag without sign-up</li>
+                  <li>Size guides (Mejuri, Tiffany)</li>
+                  <li>Price breakup (Malabar, Joy Alukkas, Tanishq)</li>
+                </ul>
+              </div>
+              <div class="cs-findings__col">
+                <h3 class="cs-label">Where they fall short</h3>
+                <ul class="cs-findings__list" role="list">
+                  <li>Sign-up needed to save favourites</li>
+                  <li>Missing prices (Cara)</li>
+                  <li>Content overload (Malabar)</li>
+                </ul>
+              </div>
+              <div class="cs-findings__col">
+                <h3 class="cs-label">What stands out</h3>
+                <ul class="cs-findings__list" role="list">
+                  <li>Virtual try-on (Cartier, Tanishq)</li>
+                  <li>Appointment booking (Mejuri, Tiffany)</li>
+                  <li>Complete the Look (Mejuri)</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="cs-label cs-label--accent cs-decisions-title">What I took into the design</h3>
+            <div class="cs-decisions">
+              <div class="cs-decisions__head" aria-hidden="true">
+                <p class="cs-label">User problem</p>
+                <p class="cs-label">Design decision</p>
+              </div>
+              <dl class="cs-decisions__list">
+                <div class="cs-decisions__row">
+                  <dt><span class="visually-hidden">User problem: </span>Long registration</dt>
+                  <dd><span class="visually-hidden">Design decision: </span>Guest checkout and wishlist</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt><span class="visually-hidden">User problem: </span>Unsure about size</dt>
+                  <dd><span class="visually-hidden">Design decision: </span>Size guide on product page</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt><span class="visually-hidden">User problem: </span>Limited reviews</dt>
+                  <dd><span class="visually-hidden">Design decision: </span>Ratings with filters</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt><span class="visually-hidden">User problem: </span>No matching suggestions</dt>
+                  <dd><span class="visually-hidden">Design decision: </span>Complete the Look</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt><span class="visually-hidden">User problem: </span>Piercing appointments</dt>
+                  <dd><span class="visually-hidden">Design decision: </span>Online studio booking</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="cs-section" id="user-research" aria-labelledby="user-research-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="user-research-title">User research</h2>
+            <p class="cs-text cs-text--large">We began by conducting thorough user research to understand the target audience, their behaviors, preferences, and pain points. This research involved surveys, interviews, and market analysis, enabling us to gather valuable insights into the customers needs and desires.</p>
+
+            <h3 class="cs-label cs-personas-title">Who I designed for</h3>
+            <ul class="cs-personas">
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/jawhara/persona-noor.png" srcset="../assets/images/jawhara/persona-noor.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Noor Al-Farsi, 22</p>
+                <h4 class="cs-persona__title">The Trend-Savvy Student</h4>
+                <p class="cs-persona__text">Stylish, social, budget conscious. Wants Instagram-worthy pieces, but confusing categories and long sign-ups slow her down.</p>
+                <p class="cs-persona__needs">Needs affordable trends and quick checkout</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Trending Under Budget section and guest checkout</p>
+              </li>
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/jawhara/persona-amira.png" srcset="../assets/images/jawhara/persona-amira.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Amira Khalid, 30</p>
+                <h4 class="cs-persona__title">The Mindful Buyer</h4>
+                <p class="cs-persona__text">Interior designer who loves tradition with a modern twist. Cautious online; unsure about sizing, quality and authenticity.</p>
+                <p class="cs-persona__needs">Needs detailed product info and size guidance</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Find Your Size card with material and authenticity details on Home</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="information-architecture" aria-labelledby="information-architecture-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="information-architecture-title">Information Architecture</h2>
+            <figure class="cs-figure">
+              <img class="cs-panel" src="../assets/images/jawhara/information-architecture.png" srcset="../assets/images/jawhara/information-architecture-1320.webp 1320w, ../assets/images/jawhara/information-architecture.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1800" alt="Information architecture with two epics. Home page: homepage sections, header and footer items. Purchase and checkout: search page, category listing page and product detail page fields." loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="user-flow" aria-labelledby="user-flow-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="user-flow-title">User flow</h2>
+            <figure class="cs-figure">
+              <img class="cs-panel" src="../assets/images/jawhara/user-flow.png" srcset="../assets/images/jawhara/user-flow-1320.webp 1320w, ../assets/images/jawhara/user-flow.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1461" alt="User flow for the scenario: a user searches for earrings and adds a product to the cart. From the homepage the user looks up earrings, refines the search if needed, opens the product, then adds it to the wishlist, the cart, or buys it now and goes to checkout." loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="wireframing" aria-labelledby="wireframing-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="wireframing-title">Wireframing</h2>
+            <p class="cs-text">We then created wireframes, which served as the blueprint for the website layout and functionality. These wireframes provided a visual guide to the placement of elements and the flow of user interactions.</p>
+            <figure class="cs-figure cs-figure--after-text">
+              <img class="cs-panel" src="../assets/images/jawhara/wireframes.png" srcset="../assets/images/jawhara/wireframes-1320.webp 1320w, ../assets/images/jawhara/wireframes.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1782" alt="Three desktop wireframes: the homepage, the product listing page and the product detail page" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="what-i-built" aria-labelledby="what-i-built-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="what-i-built-title">What I built</h2>
+
+            <div class="cs-figure-pair">
+              <figure class="cs-figure">
+                <img class="cs-panel" src="../assets/images/jawhara/style-guide.png" width="1302" height="1227" alt="Style guide. Primary colours: Light Turquoise #D9EFFF, #FAFAFA and White #FFFFFF. Secondary colours: Black #111515 and #323333. Accent colour: Gold #B1881D. Typography: Dubai." loading="lazy" decoding="async">
+              </figure>
+              <figure class="cs-figure">
+                <img class="cs-panel" src="../assets/images/jawhara/login.png" srcset="../assets/images/jawhara/login.webp 1303w" sizes="(min-width: 1440px) 434px, (min-width: 1024px) 32vw, 100vw" width="1303" height="1230" alt="Login to Jawhara dialog with Google and Apple sign-in, email and password fields and a gold Login now button" loading="lazy" decoding="async">
+                <figcaption class="cs-caption">Login</figcaption>
+              </figure>
+            </div>
+
+            <figure class="cs-figure cs-figure--screen">
+              <img class="cs-panel" src="../assets/images/jawhara/product-listing.png" srcset="../assets/images/jawhara/product-listing-880.webp 880w, ../assets/images/jawhara/product-listing.webp 1760w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="1760" height="1146" alt="Hoops product listing page on mobile and desktop, with filters, sorting and product cards including an AR try-on card" loading="lazy" decoding="async">
+              <figcaption class="cs-caption">Product listing</figcaption>
+            </figure>
+
+            <figure class="cs-figure cs-figure--screen">
+              <div class="cs-frame">
+                <img src="../assets/images/jawhara/product-details.png" srcset="../assets/images/jawhara/product-details-1320.webp 1320w, ../assets/images/jawhara/product-details.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1584" alt="Product details page for the Round Gemstone Stacker Ring with image gallery, size and colour options, price, Add to bag and Buy now buttons" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="cs-caption">Product details</figcaption>
+            </figure>
+
+            <figure class="cs-figure cs-figure--screen">
+              <div class="cs-frame">
+                <img src="../assets/images/jawhara/my-bag.png" srcset="../assets/images/jawhara/my-bag-1320.webp 1320w, ../assets/images/jawhara/my-bag.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1584" alt="My bag side panel open over the product page, listing two products with quantities, a coupon field, the order total and a Check out button" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="cs-caption">My bag</figcaption>
+            </figure>
+
+            <figure class="cs-figure cs-figure--screen">
+              <div class="cs-frame">
+                <img src="../assets/images/jawhara/checkout.png" srcset="../assets/images/jawhara/checkout-1320.webp 1320w, ../assets/images/jawhara/checkout.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1593" alt="Checkout page with shipping, packaging and payment method steps, including four interest-free payments, beside the order summary" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="cs-caption">Checkout</figcaption>
+            </figure>
+
+            <figure class="cs-figure cs-figure--screen">
+              <div class="cs-frame">
+                <img src="../assets/images/jawhara/order-confirmation.png" srcset="../assets/images/jawhara/order-confirmation-1320.webp 1320w, ../assets/images/jawhara/order-confirmation.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1596" alt="Order confirmation page: Thank you, your order has been placed, with order details, shipping address, order summary and Track order button" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="cs-caption">Order confirmation</figcaption>
+            </figure>
+
+            <div class="cs-feature">
+              <h3 class="cs-heading" id="ar-try-on-title">Bringing jewellery shopping to life with AR try-on</h3>
+              <div class="cs-text">
+                <p>To make online jewellery shopping more engaging, I introduced an Augmented Reality (AR) Try-On feature that allows customers to virtually try on jewellery before making a purchase.</p>
+                <p>The experience helps customers visualise how jewellery looks when worn, making product exploration more interactive and helping them make more confident purchase decisions.</p>
+                <p class="cs-focus-title">Design focus:</p>
+                <ul class="cs-bullets">
+                  <li>Creating an intuitive virtual try-on experience.</li>
+                  <li>Making the feature easy to discover and use while browsing products.</li>
+                  <li>Integrating the AR experience into the shopping journey.</li>
+                </ul>
+              </div>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame">
+                  <img src="../assets/images/jawhara/ar-try-on.png" srcset="../assets/images/jawhara/ar-try-on-1320.webp 1320w, ../assets/images/jawhara/ar-try-on.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1707" alt="AR try-on window showing a model wearing green drop earrings, with an earrings and necklaces picker and a Try it button" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+
+            <div class="cs-feature">
+              <h3 class="cs-heading" id="arabic-title">Designing for Arabic-speaking customers</h3>
+              <div class="cs-text">
+                <p>To make the platform more accessible to Arabic-speaking customers, I incorporated Arabic language support with a right-to-left (RTL) interface.</p>
+                <p>This involved adapting the interface to accommodate Arabic reading patterns while maintaining visual consistency, usability and a seamless shopping experience.</p>
+                <p class="cs-focus-title">Design focus:</p>
+                <ul class="cs-bullets">
+                  <li>Adapting layouts and alignment for right-to-left reading.</li>
+                  <li>Ensuring clear typography and readability in Arabic.</li>
+                  <li>Maintaining consistent visual hierarchy and navigation across the interface.</li>
+                </ul>
+              </div>
+              <figure class="cs-figure cs-figure--after-text">
+                <img class="cs-panel" src="../assets/images/jawhara/arabic-rtl.png" srcset="../assets/images/jawhara/arabic-rtl-1320.webp 1320w, ../assets/images/jawhara/arabic-rtl.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="876" alt="Change password dialog in English beside the same dialog in Arabic with a right-to-left layout" loading="lazy" decoding="async">
+              </figure>
+            </div>
+
+            <div class="cs-feature">
+              <h3 class="cs-heading cs-heading--media" id="mobile-screens-title">Mobile screens</h3>
+              <figure class="cs-figure">
+                <img src="../assets/images/jawhara/mobile-screens.png" srcset="../assets/images/jawhara/mobile-screens-1320.webp 1320w, ../assets/images/jawhara/mobile-screens.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1032" alt="Five mobile screens: homepage, login, product details, AR try-on and the rings category menu" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="impact" aria-labelledby="impact-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="impact-title">The impact</h2>
+            <p class="cs-text">With a growing customer base and increased engagement, the Jawhara Jewellery website redesign has significantly enhanced their ability to connect with customers and showcase their exquisite collections. We’re proud to have played a role in elevating their digital presence and customer experience.</p>
+            <ul class="cs-stats">
+              <li class="cs-stat"><span class="cs-stat__value">45%</span> <span class="cs-stat__label">growth in online sales</span></li>
+              <li class="cs-stat"><span class="cs-stat__value">50%</span> <span class="cs-stat__label">increase in social media followers</span></li>
+              <li class="cs-stat"><span class="cs-stat__value">25%</span> <span class="cs-stat__label">rise in repeat purchases</span></li>
+              <li class="cs-stat"><span class="cs-stat__value">30%</span> <span class="cs-stat__label">increase in average session duration on the website</span></li>
+            </ul>
+          </section>
+        </article>
+      </div>
     </div>
+
+    <!-- Next case study -->
+    <section class="cs-next" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cs-layout cs-layout--next">
+          <div class="cs-aside" aria-hidden="true"></div>
+          <div class="cs-next__card">
+            <div class="cs-next__body">
+              <p class="cs-next__label">Next up</p>
+              <h2 class="cs-next__title" id="next-title">
+                <a class="cs-next__link" href="aura.html">Aura: AI assisted referral management</a>
+              </h2>
+              <p class="cs-next__desc">Simplifying complex healthcare referral workflows through AI-assisted intake, triage and role-based experiences.</p>
+            </div>
+            <span class="cs-next__cta" aria-hidden="true">Read next <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
