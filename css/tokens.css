@@ -16,6 +16,17 @@
   --color-border-strong: #d7d7d7;
   --color-button-bg: #111111;
   --color-button-text: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.3);  /* dims the page behind the mobile menu */
+
+  /* Case study colours (measured from the Jawhara design) */
+  --color-text-secondary: #515252;  /* card text, table text, captions */
+  --color-surface-muted: #fafafa;   /* user problem rows, Next up card */
+  --color-surface-blue: #e3eef8;    /* challenge cards, design decision rows */
+  --color-surface-slate: #e8eff3;   /* impact cards */
+  --color-accent-indigo: #43379e;   /* challenge card numbers */
+  --color-accent-slate: #5a7081;    /* screenshot frames, "What I took into the design" */
+  --color-accent-orange: #ba552e;   /* persona needs */
+  --color-accent-green: #15700c;    /* persona outcome */
 
   /* Typography */
   --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -54,6 +65,7 @@
 
   /* Shape */
   --radius-md: 0.5rem;     /* 8px */
+  --radius-frame: 1.25rem; /* 20px: browser and device screenshot frames */
   --radius-pill: 999px;
 
   /* Focus */

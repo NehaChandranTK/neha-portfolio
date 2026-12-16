@@ -1,8 +1,10 @@
 /* ==========================================================================
-   Homepage enhancements
-   The page works without JavaScript; these only add:
-   1. Highlighting the Selected works list item for the card in view.
-   2. Moving the "View case study" button smoothly with the cursor over a card image.
+   Site scripts (loaded on every page)
+   Every page works without JavaScript; these only add:
+   1. The mobile menu (below 768px).
+   2. Highlighting the list item for the part of the page in view: the
+      Selected works list on the homepage and the section list on case studies.
+   3. Moving the "View case study" button smoothly with the cursor over a card image.
    ========================================================================== */
 
 (function () {
@@ -10,15 +12,95 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var mobile = window.matchMedia("(max-width: 47.9375rem)");
 
   /* ------------------------------------------------------------------------
-     1. Active item in the Selected works list
+     1. Mobile menu
      ------------------------------------------------------------------------ */
 
-  function initActiveWork() {
-    var links = Array.prototype.slice.call(document.querySelectorAll("[data-work-link]"));
-    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-work-card]"));
-    if (!links.length || links.length !== cards.length) return;
+  function initMobileMenu() {
+    var header = document.querySelector("[data-site-header]");
+    if (!header) return;
+    var toggle = header.querySelector("[data-menu-toggle]");
+    var label = header.querySelector("[data-menu-label]");
+    var overlay = header.querySelector("[data-menu-overlay]");
+    var nav = document.getElementById(toggle ? toggle.getAttribute("aria-controls") : "");
+    if (!toggle || !nav) return;
+
+    function isOpen() {
+      return toggle.getAttribute("aria-expanded") === "true";
+    }
+
+    function setOpen(open, returnFocus) {
+      if (open === isOpen()) return;
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Close menu" : "Open menu";
+      header.classList.toggle("is-menu-open", open);
+      // Stop the page behind the menu from scrolling
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) {
+        var first = nav.querySelector("a");
+        if (first) first.focus();
+      } else if (returnFocus) {
+        toggle.focus();
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!isOpen(), true);
+    });
+
+    if (overlay) {
+      overlay.addEventListener("click", function () {
+        setOpen(false, true);
+      });
+    }
+
+    // Choosing a link closes the menu (needed for links to the same page)
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false, false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!isOpen()) return;
+
+      if (event.key === "Escape") {
+        setOpen(false, true);
+        return;
+      }
+
+      // Keep keyboard focus inside the header (logo, close button, links)
+      if (event.key === "Tab") {
+        var items = Array.prototype.slice.call(header.querySelectorAll("a[href], button"));
+        var firstItem = items[0];
+        var lastItem = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === firstItem) {
+          event.preventDefault();
+          lastItem.focus();
+        } else if (!event.shiftKey && document.activeElement === lastItem) {
+          event.preventDefault();
+          firstItem.focus();
+        } else if (!header.contains(document.activeElement)) {
+          event.preventDefault();
+          firstItem.focus();
+        }
+      }
+    });
+
+    // Leaving the mobile layout closes the menu
+    mobile.addEventListener("change", function (event) {
+      if (!event.matches) setOpen(false, false);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Active item in a list of in-page links
+     ------------------------------------------------------------------------ */
+
+  function initActiveLinks(linkSelector, targetSelector) {
+    var links = Array.prototype.slice.call(document.querySelectorAll(linkSelector));
+    var targets = Array.prototype.slice.call(document.querySelectorAll(targetSelector));
+    if (!links.length || links.length !== targets.length) return;
 
     var activeIndex = -1;
     var ticking = false;
@@ -35,14 +117,14 @@
       });
     }
 
-    // The active card is the last one whose top has passed a line 40% down
-    // the viewport. Before the first card reaches it, the first item stays active.
+    // The active target is the last one whose top has passed a line 40% down
+    // the viewport. Before the first target reaches it, the first item stays active.
     function update() {
       ticking = false;
       var line = window.innerHeight * 0.4;
       var index = 0;
-      cards.forEach(function (card, i) {
-        if (card.getBoundingClientRect().top <= line) index = i;
+      targets.forEach(function (target, i) {
+        if (target.getBoundingClientRect().top <= line) index = i;
       });
       setActive(index);
     }
@@ -54,11 +136,15 @@
       }
     }
 
-    // Clicking a list item: the browser scrolls to the card (smoothly via CSS);
+    // Clicking a list item: the browser scrolls to the target (smoothly via CSS);
     // mark it active straight away so the highlight follows the click.
     links.forEach(function (link, i) {
       link.addEventListener("click", function () {
         setActive(i);
+        // Move keyboard focus to the section without an extra jump
+        if (targets[i].hasAttribute("tabindex")) {
+          targets[i].focus({ preventScroll: true });
+        }
       });
     });
 
@@ -68,7 +154,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. "View case study" button follows the cursor over the card image
+     3. "View case study" button follows the cursor over the card image
      ------------------------------------------------------------------------ */
 
   function initCardCursor() {
@@ -160,6 +246,8 @@
     });
   }
 
-  initActiveWork();
+  initMobileMenu();
+  initActiveLinks("[data-work-link]", "[data-work-card]");
+  initActiveLinks("[data-section-link]", "[data-section]");
   initCardCursor();
 })();
