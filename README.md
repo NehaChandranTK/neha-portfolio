@@ -8,7 +8,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 /
 ├── index.html              Homepage
 ├── about.html              About page (placeholder for now)
-├── case-studies/           One HTML page per case study (Jawhara is built; the rest are placeholders)
+├── case-studies/           One HTML page per case study (Jawhara and Aura are built; the rest are placeholders)
 │   ├── aura.html
 │   ├── bigtapp-ai.html
 │   ├── headache-triage.html
@@ -25,6 +25,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 │   └── main.js             Site scripts: mobile menu, active list highlight, card hover button
 └── assets/
     └── images/             Original PNGs plus WebP versions (full size and ~half size)
+        ├── aura/           Images for the Aura case study
         └── jawhara/        Images for the Jawhara case study
 ```
 
