@@ -27,6 +27,8 @@
   --color-accent-slate: #5a7081;    /* screenshot frames, "What I took into the design" */
   --color-accent-orange: #ba552e;   /* persona needs */
   --color-accent-green: #15700c;    /* persona outcome */
+  --color-surface-periwinkle: #eef2ff; /* Aura challenge and impact cards */
+  --color-accent-blue: #2b4cb6;     /* Aura card and characteristic numbers */
 
   /* Typography */
   --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;

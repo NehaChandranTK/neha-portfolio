@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aura: AI assisted referral management | Neha Chandran T K</title>
+  <title>Aura: AI-assisted patient referral management | Neha Chandran T K</title>
+  <meta name="description" content="Case study: Aura, an AI-assisted patient referral management web app for a Canadian mental health organization. Workflow analysis, role-based experiences for intake staff, clinicians and doctors, and human-controlled AI summaries.">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/placeholder.css">
+  <link rel="stylesheet" href="../css/case-study.css">
 
   <script src="../js/main.js" defer></script>
 </head>
@@ -39,17 +40,419 @@
     <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
+  <main id="main">
     <div class="container">
-      <p class="eyebrow">Case study</p>
-      <h1 class="placeholder__title">Aura: AI assisted referral management</h1>
-      <p class="placeholder__text">This case study is coming soon.</p>
-      <a class="text-link placeholder__back" href="../index.html#work-aura">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to selected works</span>
-      </a>
+      <div class="cs-layout">
+        <!-- Left column: back link and the sticky list of sections -->
+        <div class="cs-aside">
+          <div class="cs-aside__inner">
+            <a class="text-link cs-back" href="../index.html#work">
+              <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="text-link__label">Back to work</span>
+            </a>
+            <nav class="cs-nav" aria-label="Case study sections">
+              <ol class="cs-nav__list">
+                <li><a class="cs-nav__link" href="#context" data-section-link aria-current="true"><span class="cs-nav__number">01</span><span class="cs-nav__name">Context</span></a></li>
+                <li><a class="cs-nav__link" href="#my-role" data-section-link><span class="cs-nav__number">02</span><span class="cs-nav__name">My role</span></a></li>
+                <li><a class="cs-nav__link" href="#problem" data-section-link><span class="cs-nav__number">03</span><span class="cs-nav__name">The problem</span></a></li>
+                <li><a class="cs-nav__link" href="#existing-workflow" data-section-link><span class="cs-nav__number">04</span><span class="cs-nav__name">Existing workflow</span></a></li>
+                <li><a class="cs-nav__link" href="#users" data-section-link><span class="cs-nav__number">05</span><span class="cs-nav__name">The users</span></a></li>
+                <li><a class="cs-nav__link" href="#design-challenge" data-section-link><span class="cs-nav__number">06</span><span class="cs-nav__name">Design challenge</span></a></li>
+                <li><a class="cs-nav__link" href="#key-workflow" data-section-link><span class="cs-nav__number">07</span><span class="cs-nav__name">Key workflow</span></a></li>
+                <li><a class="cs-nav__link" href="#solution" data-section-link><span class="cs-nav__number">08</span><span class="cs-nav__name">The solution</span></a></li>
+                <li><a class="cs-nav__link" href="#edge-cases" data-section-link><span class="cs-nav__number">09</span><span class="cs-nav__name">Edge cases</span></a></li>
+                <li><a class="cs-nav__link" href="#design-system" data-section-link><span class="cs-nav__number">10</span><span class="cs-nav__name">Design system</span></a></li>
+                <li><a class="cs-nav__link" href="#impact" data-section-link><span class="cs-nav__number">11</span><span class="cs-nav__name">The impact</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right column: the case study -->
+        <article class="cs-main" aria-labelledby="cs-title">
+          <header class="cs-intro">
+            <h1 class="cs-title" id="cs-title">AI-assisted patient referral management</h1>
+            <dl class="cs-meta">
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Role</dt>
+                <dd>UI/UX Designer</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Client</dt>
+                <dd>Ontario Shores</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Timeline</dt>
+                <dd>20 weeks</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Year</dt>
+                <dd>2026</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Services</dt>
+                <dd>Product Design,<br> Web app</dd>
+              </div>
+            </dl>
+            <figure class="cs-figure cs-figure--hero">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/aura/hero.png" srcset="../assets/images/aura/hero-1320.webp 1320w, ../assets/images/aura/hero.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Aura referral dashboard: counts of today's, accepted, rejected and pending referrals by risk level, a My workload chart and a list of recent activities" fetchpriority="high">
+              </div>
+            </figure>
+          </header>
+
+          <section class="cs-section" id="context" aria-labelledby="context-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="context-title">Context</h2>
+            <p class="cs-text">Patient referrals often arrive as scanned documents, PDFs, and faxes, containing extensive medical histories and details that clinicians must carefully review before deciding how to proceed. For the Canadian mental health organization’s workflow, referrals passed through several teams, documents, and systems before reaching a clinical decision. AURA was designed to support this process through AI-assisted document extraction, structured referral summaries, risk and missing-information indicators, and role-specific review interfaces.</p>
+          </section>
+
+          <section class="cs-section" id="my-role" aria-labelledby="my-role-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="my-role-title">My role</h2>
+            <p class="cs-text">I worked on translating complex clinical workflows and user requirements into clear, intuitive interfaces for AURA. My focus included workflow analysis, user flows, information architecture, UI/UX design, and role-based experiences for different healthcare professionals. The goal was to simplify referral management while keeping clinical decisions under human control.</p>
+          </section>
+
+          <section class="cs-section" id="problem" aria-labelledby="problem-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="problem-title">The problem</h2>
+            <div class="cs-text">
+              <p>The referral wasn't just a document. It was a workflow spread across multiple systems. The original inpatient process involved referrals received through Ocean and fax, files saved to a shared drive, patient records created in Meditech, documents uploaded to SharePoint, and client information tracked in a separate report. Clinicians then prepared summaries for physician review, while additional information could be requested before admission.</p>
+              <p>This created several UX challenges:</p>
+            </div>
+            <ol class="cs-cards">
+              <li class="cs-card cs-card--blue">
+                <p class="cs-card__number" aria-hidden="true">01</p>
+                <h3 class="cs-card__title">Fragmented information</h3>
+                <p class="cs-card__text">Referral information lived across documents, shared folders, and different platforms, making it difficult to see the complete context in one place.</p>
+              </li>
+              <li class="cs-card cs-card--blue">
+                <p class="cs-card__number" aria-hidden="true">02</p>
+                <h3 class="cs-card__title">High review effort</h3>
+                <p class="cs-card__text">Clinicians had to interpret lengthy clinical documentation and prepare referral summaries while checking for missing or unclear information.</p>
+              </li>
+              <li class="cs-card cs-card--blue">
+                <p class="cs-card__number" aria-hidden="true">03</p>
+                <h3 class="cs-card__title">Complex handoffs</h3>
+                <p class="cs-card__text">Referrals could move between intake staff, clinicians, physicians, and administrative processes, with different actions required at each stage.</p>
+              </li>
+              <li class="cs-card cs-card--blue">
+                <p class="cs-card__number" aria-hidden="true">04</p>
+                <h3 class="cs-card__title">Clinical decision risk</h3>
+                <p class="cs-card__text">Missing details, unreadable documents, or mixed patient records needed to be identified without allowing AI outputs to replace professional judgment.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="existing-workflow" aria-labelledby="existing-workflow-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="existing-workflow-title">Understanding the existing workflow</h2>
+            <div class="cs-text cs-text--large">
+              <ul class="cs-bullets">
+                <li>Different people owned different parts of the workflow.</li>
+                <li>Review, decision-making, documentation, and admission were related but distinct stages.</li>
+                <li>The interface needed to show what had happened, what needed attention, and who could act next.</li>
+              </ul>
+              <p>The design opportunity was not just to digitize documents. It was to make the referral's status, context, and next action understandable at every handoff.</p>
+            </div>
+            <figure class="cs-figure cs-figure--after-text">
+              <img class="cs-panel" src="../assets/images/aura/existing-workflow.png" srcset="../assets/images/aura/existing-workflow-1320.webp 1320w, ../assets/images/aura/existing-workflow.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="2325" alt="Existing inpatient referral workflow. Ocean referrals are downloaded by Central Intake Secretaries and saved to the LIVE folder; faxed referrals need approval from the Central Intake Manager first. Secretaries then create a Meditech account, upload the referral to the chart and to SharePoint, and add the client to the Client Flow Report. A clinician prepares a summary for the doctor; if approved, the patient joins a waitlist, a bed is offered, final collateral is requested, and the patient is admitted once all documents are received. HIM reviews MHA forms and scans them into the Meditech chart." loading="lazy" decoding="async">
+              <figcaption class="cs-caption">Existing workflow</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="users" aria-labelledby="users-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="users-title">Understanding the users</h2>
+            <p class="cs-text cs-text--large">AURA serves users with different levels of responsibility and access. That means a single universal dashboard would not adequately reflect the workflow.</p>
+
+            <h3 class="cs-label cs-personas-title cs-personas-title--near">Who I designed for</h3>
+            <ul class="cs-personas">
+              <li class="cs-persona cs-persona--simple">
+                <img class="cs-persona__photo" src="../assets/images/aura/persona-secretary.png" srcset="../assets/images/aura/persona-secretary.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <h4 class="cs-persona__title">Central Intake Secretary</h4>
+                <p class="cs-persona__text">Needs to upload referrals, identify file errors, confirm upload success, and monitor intake status.</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Simple upload experience and clear processing feedback.</p>
+              </li>
+              <li class="cs-persona cs-persona--simple">
+                <img class="cs-persona__photo" src="../assets/images/aura/persona-nurse.png" srcset="../assets/images/aura/persona-nurse.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <h4 class="cs-persona__title">Intake Nurse</h4>
+                <p class="cs-persona__text">Needs to review AI summaries, compare source documents, identify missing information, add context, and accept or reject referrals.</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>High information clarity and trustworthy decision support.</p>
+              </li>
+              <li class="cs-persona cs-persona--simple">
+                <img class="cs-persona__photo" src="../assets/images/aura/persona-doctor.png" srcset="../assets/images/aura/persona-doctor.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <h4 class="cs-persona__title">Doctor</h4>
+                <p class="cs-persona__text">Doctors review referrals that have already been accepted by clinicians. Their experience is read-only, allowing them to access AI-generated summaries, risk indicators, missing information, clinician notes, acceptance notes, and supporting documents.</p>
+                <p class="cs-persona__text cs-persona__text--continued">Doctors can rate the quality, clarity, and usefulness of the referral information but cannot edit records, accept or reject referrals, or change referral statuses.</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>A focused, read-only review experience that makes validated referral information easy to understand and evaluate.</p>
+              </li>
+              <li class="cs-persona cs-persona--simple">
+                <img class="cs-persona__photo" src="../assets/images/aura/persona-admin.png" srcset="../assets/images/aura/persona-admin.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <h4 class="cs-persona__title">Super Admin</h4>
+                <p class="cs-persona__text">Needs to manage users and roles, configure and test AI prompts, review audit logs, and access aggregated AI ratings.</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Clear governance controls and operational visibility.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="design-challenge" aria-labelledby="design-challenge-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="design-challenge-title">Framing the design challenge</h2>
+            <div class="cs-text">
+              <p>How might we...</p>
+              <ol class="cs-numbered">
+                <li>Help clinicians understand a lengthy referral without losing important clinical context?</li>
+                <li>Make missing information, processing problems, and referral status clear at a glance?</li>
+                <li>Give each user the right actions without overloading them with irrelevant functionality?</li>
+                <li>How might we use AI to support clinical decisions while keeping referral acceptance and rejection under clinician control and providing doctors with a separate review and feedback experience?</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="cs-section" id="key-workflow" aria-labelledby="key-workflow-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="key-workflow-title">Key workflow characteristics</h2>
+            <figure class="cs-figure">
+              <img class="cs-panel" src="../assets/images/aura/key-workflow.png" srcset="../assets/images/aura/key-workflow-1320.webp 1320w, ../assets/images/aura/key-workflow.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1752" alt="Aura referral workflow. The Central Intake Secretary uploads a referral, AI processing extracts, analyzes risk and summarizes it, then it waits in Pending review while a clinician validates the AI output against the original documents. The clinician decides: Accepted referrals go to the doctor inbox for read-only review and rating, then become Admission ready. Request more info starts a 7-day SLA timer; info received is sent back for AI processing, no response closes the referral. Rejected referrals are closed with a declined letter, kept for tracking and not shown to doctors." loading="lazy" decoding="async">
+            </figure>
+
+            <ol class="cs-traits">
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">01</p>
+                <h3 class="cs-trait__title">Early Visibility via Intake Queue</h3>
+                <p class="cs-trait__text">Referrals become immediately visible to clinicians upon upload, allowing proactive monitoring of incoming cases.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">02</p>
+                <h3 class="cs-trait__title">Automated AI Processing</h3>
+                <p class="cs-trait__text">The system automatically extracts, analyzes, and summarizes referral data without requiring manual intervention.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">03</p>
+                <h3 class="cs-trait__title">Clear Handling of Processing Outcomes</h3>
+                <p class="cs-trait__text">Successfully processed referrals move to clinician review, referrals with issues remain in processing until corrected, missing information is highlighted but does not block progression.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">04</p>
+                <h3 class="cs-trait__title">Clinician-Gated Workflow</h3>
+                <p class="cs-trait__text">Clinicians are the primary decision-makers and are responsible for validating referral data, enriching the case (notes, additional documents), accepting or rejecting referrals.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">05</p>
+                <h3 class="cs-trait__title">Dynamic AI Updates</h3>
+                <p class="cs-trait__text">AI continuously updates the referral summary based on clinician-added notes, additional uploaded documents.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">06</p>
+                <h3 class="cs-trait__title">Controlled Exposure to Doctors</h3>
+                <p class="cs-trait__text">Only clinician-accepted referrals are made available to doctors, ensuring a high-quality and validated pipeline.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">07</p>
+                <h3 class="cs-trait__title">Dual Feedback Mechanism</h3>
+                <p class="cs-trait__text">Clinicians provide an internal rating based on case readiness, doctors provide independent feedback through rating.</p>
+              </li>
+            </ol>
+
+            <div class="cs-block">
+              <h3 class="cs-label cs-block__label">System objective</h3>
+              <p class="cs-block__text">To streamline referral processing through AI-assisted insights while maintaining human oversight, data quality, and clinical safety at every stage.</p>
+            </div>
+
+            <div class="cs-block cs-block--after-text">
+              <h3 class="cs-label cs-block__label">Key UX decisions</h3>
+              <div class="cs-block__text">
+                <p>AURA was designed with <strong>HIPAA- and PHIPA</strong>-aligned security requirements, role-based access control, OIDC authentication, and secure secrets management through Azure Key Vault.</p>
+                <p>Why it matters: Each user can access only the information and actions relevant to their role, helping protect sensitive patient data.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs-section" id="solution" aria-labelledby="solution-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="solution-title">The solution</h2>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">Simplifying Referral Uploads</h3>
+              <p class="cs-text">The Central Intake Secretary's role is focused on uploading referral documents through the Office Admin Dashboard. The system automatically checks the file and starts AI processing if the upload is successful. If the file is unsupported or corrupted, an error message appears. A simple upload process with clear feedback reduces manual steps and prevents invalid files from moving forward.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/intake-queue.png" srcset="../assets/images/aura/intake-queue-880.webp 880w, ../assets/images/aura/intake-queue.webp 1760w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="1760" height="1174" alt="Intake Queue screen with an Upload referrals button and a table of incoming referrals showing each referral ID, creation time, an Upload successful or Upload failed status and the number of files" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Central Intake Secretary’s Intake Queue Screen</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">Making referral status easy to understand</h3>
+              <p class="cs-text">Users needed to distinguish newly uploaded referrals from cases that were processing, awaiting review, or already resolved. Organize the inbox around clearly defined referral states, supported by recognizable labels, visual indicators, and relevant actions. Users can understand where a referral sits in the process without opening every record.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/pending-review.png" srcset="../assets/images/aura/pending-review-1320.webp 1320w, ../assets/images/aura/pending-review.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1761" alt="Pending Review Referrals list in the clinician's referral inbox, with search, a risk filter and rows showing patient name, upload and modified dates, a High, Medium, Low or No Risk label and the number of risk factors" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Clinician’s Referral Inbox</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">Designing a reviewable AI summary</h3>
+              <p class="cs-text">A summary may reduce reading effort, but clinicians still need to validate the information and understand potential risks. Give the AI-generated summary a clear hierarchy, separate risk and missing-information indicators, and keep original referral documents accessible for comparison. AI acts as a starting point for review rather than an unverified replacement for source material.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/ai-summary.png" srcset="../assets/images/aura/ai-summary-1320.webp 1320w, ../assets/images/aura/ai-summary.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1761" alt="Referral detail page with a notice that the summary was generated by AI, an AI Case Insight card showing High risk, a written case summary and six risk factors, each linked to its page in the referral form, plus Accept and Reject buttons and an On this page menu" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">AI Summary</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/notes-tab.png" srcset="../assets/images/aura/notes-tab-1320.webp 1320w, ../assets/images/aura/notes-tab.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1761" alt="Lower part of the referral detail page: Legal and Forensic Status details with source links, then Documents and Notes tabs with an Add new note button and a list of clinician notes" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Notes Tab (Bottom Section)</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">Preserving Human Control</h3>
+              <p class="cs-text">AI assists with extracting, organizing, and summarizing referral information, but it does not make referral decisions. The clinician reviews the AI output against original documents, adds notes or supporting information, and decides whether to accept or reject the referral. Once accepted, the referral becomes available to doctors through a separate read-only experience. Doctors can evaluate the case and provide ratings without modifying the referral or its status. This separation keeps responsibility for referral decisions clear while enabling doctors to provide feedback on the information presented.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/clinician-modals.png" srcset="../assets/images/aura/clinician-modals-1320.webp 1320w, ../assets/images/aura/clinician-modals.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="798" alt="Three modals: Accept referral with a required acceptance note, Reject referral with a required rejection note, and Add new note" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Clinician's Accept, Reject, and Add Note Modals</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/doctor-inbox.png" srcset="../assets/images/aura/doctor-inbox-1320.webp 1320w, ../assets/images/aura/doctor-inbox.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1392" alt="Doctor's Referrals list, showing only accepted referrals with their patient name, upload and acceptance dates, risk level and number of risk factors" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Doctor’s Referral Inbox</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/doctor-referral-detail.png" srcset="../assets/images/aura/doctor-referral-detail-1320.webp 1320w, ../assets/images/aura/doctor-referral-detail.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1761" alt="Doctor's read-only referral detail page with a Referral accepted note from the clinician, the AI Case Insight with Medium risk and four risk factors, and Export PDF and Rate summary buttons" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Doctor’s Referral Detail Page</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/rating-modals.png" srcset="../assets/images/aura/rating-modals-1320.webp 1320w, ../assets/images/aura/rating-modals.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1008" alt="Three states of the Rate this summary modal: no stars selected, five stars with optional feedback, and three stars asking what could be improved, with options for inaccurate info, missing info, poor formatting and other" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Doctor’s AI summary rating modal</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">Giving Each Role a Focused Experience</h3>
+              <p class="cs-text">The four user roles have distinct interfaces. Each user sees the information and actions relevant to their responsibilities, helping reduce unnecessary complexity.</p>
+              <ul class="cs-roles">
+                <li class="cs-role">
+                  <h4 class="cs-role__title">Central intake secretary</h4>
+                  <ul class="cs-role__list">
+                    <li>Upload referral documents</li>
+                    <li>Ensure files are readable and correctly formatted</li>
+                  </ul>
+                </li>
+                <li class="cs-role">
+                  <h4 class="cs-role__title">Clinician</h4>
+                  <ul class="cs-role__list">
+                    <li>Review AI-generated summary</li>
+                    <li>Validate against original documents</li>
+                    <li>Add notes (processed by AI)</li>
+                    <li>Upload additional documents</li>
+                    <li>Provide rating</li>
+                    <li>Export PDF</li>
+                    <li>Accept or reject the referral</li>
+                  </ul>
+                </li>
+                <li class="cs-role">
+                  <h4 class="cs-role__title">Doctor</h4>
+                  <ul class="cs-role__list">
+                    <li>Review accepted referrals</li>
+                    <li>Provide ratings</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cs-section" id="edge-cases" aria-labelledby="edge-cases-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="edge-cases-title">Handling errors and edge cases</h2>
+            <p class="cs-text">AURA's workflow handles three significantly different conditions:</p>
+
+            <div class="cs-block cs-block--after-text">
+              <h3 class="cs-label cs-block__label">1. Processing failure</h3>
+              <div class="cs-block__text">
+                <p>A blurry or unreadable referral cannot be reliably processed.</p>
+                <p>UX response: Display a specific error, keep the referral in processing, and provide a route to upload corrected files.</p>
+              </div>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/ai-processing.png" srcset="../assets/images/aura/ai-processing-1320.webp 1320w, ../assets/images/aura/ai-processing.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1761" alt="AI Processing Referrals list with a confirmation that R-2026-001 has been processed. Rows show Processing, Processing failed or Multiple patients found statuses" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="cs-label cs-block__label">2. Multiple patients detected</h3>
+              <p class="cs-block__text">When uploaded documents contain information about more than one patient, the system flags the referral as “Multiple Patients Detected” and stops further AI processing to avoid inaccurate summarization. The referral remains in the AI Processing state and cannot proceed to Pending Review until the issue is resolved. The interface clearly communicates the problem, allowing users to correct the documents and reprocess the referral.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/multiple-patients.png" srcset="../assets/images/aura/multiple-patients-1320.webp 1320w, ../assets/images/aura/multiple-patients.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1095" alt="Referral R-2026-008 with the error AI Processing Completed, Multiple Patients Found, asking the user to upload the correct document for a single patient, above its list of files and an Upload new document button" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+
+            <div class="cs-block">
+              <h3 class="cs-label cs-block__label">3. Missing information</h3>
+              <p class="cs-block__text">A referral may contain incomplete or unclear details, even when the rest of the document has been successfully processed. The system highlights the missing information, allowing clinicians to upload additional documents from the Referral Details / Summary page. The AI dynamically updates the summary when clinicians upload new documents, helping improve case completeness and provide more accurate insights while allowing clinicians to determine whether the referral can proceed.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/aura/missing-information.png" srcset="../assets/images/aura/missing-information-1320.webp 1320w, ../assets/images/aura/missing-information.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="978" alt="Documents tab on the referral detail page with an Upload new document button and the list of uploaded referral files" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">AI Processing Behavior</h3>
+              <p class="cs-text">AI plays a central role in extracting, summarizing, and analyzing referral data. When processing is successful, it generates a summary, identifies potential risks and highlights missing information before moving the referral to Pending Review. If processing fails due to issues such as multiple patients or unreadable data, the referral remains in the AI Processing state until the issue is resolved. AI also dynamically updates the summary whenever clinicians add notes or upload new documents.</p>
+            </div>
+          </section>
+
+          <section class="cs-section" id="design-system" aria-labelledby="design-system-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="design-system-title">Design system</h2>
+            <p class="cs-text">A calmer interface for information-heavy clinical work. The interface had to support detailed medical information without making every element compete for attention.</p>
+            <figure class="cs-figure cs-figure--after-text">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/aura/design-system.png" srcset="../assets/images/aura/design-system-1320.webp 1320w, ../assets/images/aura/design-system.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="973" alt="Aura design system: Primary blue #3F7BFF and Gray #667085 color scales, primary, secondary and tertiary buttons, breadcrumbs, a success toast, an icon set, a select field and the Inter typeface" loading="lazy" decoding="async">
+              </div>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="impact" aria-labelledby="impact-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="impact-title">The impact</h2>
+            <p class="cs-text">The redesigned and AI-assisted referral workflow helped reduce manual effort and improve the efficiency and visibility of the intake process.</p>
+            <ul class="cs-stats">
+              <li class="cs-stat cs-stat--blue"><span class="cs-stat__value">70%</span> <span class="cs-stat__label">faster intake processing time</span></li>
+              <li class="cs-stat cs-stat--blue"><span class="cs-stat__value">3-5</span> <span class="cs-stat__label">hours saved per coordinator, daily</span></li>
+              <li class="cs-stat cs-stat--blue"><span class="cs-stat__value">35%</span> <span class="cs-stat__label">more patient intakes processed</span></li>
+              <li class="cs-stat cs-stat--blue"><span class="cs-stat__value">90%</span> <span class="cs-stat__label">fewer missed referrals</span></li>
+              <li class="cs-stat cs-stat--blue"><span class="cs-stat__value">60%</span> <span class="cs-stat__label">faster referral to admission</span></li>
+            </ul>
+          </section>
+        </article>
+      </div>
     </div>
+
+    <!-- Next case study -->
+    <section class="cs-next" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cs-layout cs-layout--next">
+          <div class="cs-aside" aria-hidden="true"></div>
+          <div class="cs-next__card">
+            <div class="cs-next__body">
+              <p class="cs-next__label">Next up</p>
+              <h2 class="cs-next__title" id="next-title">
+                <a class="cs-next__link" href="bigtapp-ai.html">BigTapp AI: Enterprise AI website transformation</a>
+              </h2>
+              <p class="cs-next__desc">Redesigning an enterprise AI platform website to communicate complex AI capabilities through clear content and intuitive experiences.</p>
+            </div>
+            <span class="cs-next__cta" aria-hidden="true">Read next <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
