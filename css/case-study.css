@@ -616,6 +616,163 @@ main > .container > .cs-layout {
 }
 
 /* --------------------------------------------------------------------------
+   BigTapp AI components (also usable by later case studies)
+   -------------------------------------------------------------------------- */
+
+/* Full-width outline pill linking to the live site */
+.cs-visit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 55rem;
+  min-height: 2.625rem;     /* 42px */
+  margin-top: 1.5625rem;    /* 25px below the project details */
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.cs-visit__icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.cs-visit:hover,
+.cs-visit:focus-visible {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* Title that wraps at 784px instead of 704px */
+.cs-title--wide {
+  padding-right: calc(100% - 49rem);
+}
+
+/* Paragraphs in one block separated by a blank line */
+.cs-text--spaced > * + * {
+  margin-top: 1.5rem;
+}
+
+/* Numbered points with a divider between each */
+.cs-points {
+  max-width: 55rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cs-point {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.cs-point__number {
+  font-size: var(--text-xs);
+  line-height: 1;
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-text-muted);
+}
+
+.cs-points-after {
+  margin-top: 2.5rem;
+}
+
+/* Comparison table; scrolls sideways inside its box on small screens */
+.cs-table-wrap {
+  max-width: 50rem;         /* 800px */
+  overflow-x: auto;
+}
+
+.cs-table-wrap:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.cs-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  text-align: left;
+}
+
+.cs-table th:first-child {
+  width: 21.25%;            /* 170 of 800px */
+}
+
+.cs-table thead th {
+  padding: 0 0.75rem 0.75rem 0;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.cs-table tbody th,
+.cs-table td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-top: 1px solid var(--color-border);
+  font-weight: var(--font-weight-regular);
+  vertical-align: top;
+  color: var(--color-text-secondary);
+}
+
+/* Tinted rows with a bold lead-in */
+.cs-highlights-title {
+  margin-top: 3rem;
+}
+
+.cs-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 55rem;
+  margin-top: 1.75rem;
+}
+
+.cs-highlights li {
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--color-surface-blue);
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+/* Shorter lavender cards */
+.cs-cards--compact .cs-card {
+  min-height: 13.25rem;     /* 212px */
+}
+
+.cs-card--lavender {
+  background-color: var(--color-surface-lavender);
+}
+
+/* A sub-section right after the section intro */
+.cs-subsection--near {
+  margin-top: 1.5rem;
+}
+
+/* Smaller corners for diagrams shown side by side */
+.cs-frame--compact {
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
    Next case study
    -------------------------------------------------------------------------- */
 
@@ -828,5 +985,27 @@ main > .container > .cs-layout {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
+  }
+}
+
+/* BigTapp: image pair stays side by side on tablets, stacks on phones */
+@media (max-width: 63.9375rem) {
+  .cs-figure-pair--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .cs-figure-pair--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-cards--compact .cs-card {
+    min-height: 0;
+  }
+
+  .cs-visit {
+    margin-top: 1.5rem;
   }
 }
