@@ -731,6 +731,11 @@ main > .container > .cs-layout {
   color: var(--color-text-secondary);
 }
 
+.cs-table tbody tr:last-child th,
+.cs-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-border);
+}
+
 /* Tinted rows with a bold lead-in */
 .cs-highlights-title {
   margin-top: 3rem;
