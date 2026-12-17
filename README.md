@@ -26,6 +26,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 └── assets/
     └── images/             Original PNGs plus WebP versions (full size and ~half size)
         ├── aura/           Images for the Aura case study
+        ├── bigtapp/        Images for the BigTapp AI case study
         └── jawhara/        Images for the Jawhara case study
 ```
 

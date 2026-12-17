@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BigTapp AI: Enterprise AI website transformation | Neha Chandran T K</title>
+  <meta name="description" content="Case study: redesigning the BigTapp AI website to explain enterprise AI clearly. Competitor analysis, content structure, the Autonomy Ladder and AI diagrams, a reusable design system and a responsive Webflow build.">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/placeholder.css">
+  <link rel="stylesheet" href="../css/case-study.css">
 
   <script src="../js/main.js" defer></script>
 </head>
@@ -39,17 +40,333 @@
     <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
+  <main id="main">
     <div class="container">
-      <p class="eyebrow">Case study</p>
-      <h1 class="placeholder__title">BigTapp AI: Enterprise AI website transformation</h1>
-      <p class="placeholder__text">This case study is coming soon.</p>
-      <a class="text-link placeholder__back" href="../index.html#work-bigtapp-ai">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to selected works</span>
-      </a>
+      <div class="cs-layout">
+        <!-- Left column: back link and the sticky list of sections -->
+        <div class="cs-aside">
+          <div class="cs-aside__inner">
+            <a class="text-link cs-back" href="../index.html#work">
+              <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="text-link__label">Back to work</span>
+            </a>
+            <nav class="cs-nav" aria-label="Case study sections">
+              <ol class="cs-nav__list">
+                <li><a class="cs-nav__link" href="#context" data-section-link aria-current="true"><span class="cs-nav__number">01</span><span class="cs-nav__name">Context</span></a></li>
+                <li><a class="cs-nav__link" href="#my-role" data-section-link><span class="cs-nav__number">02</span><span class="cs-nav__name">My role</span></a></li>
+                <li><a class="cs-nav__link" href="#challenge" data-section-link><span class="cs-nav__number">03</span><span class="cs-nav__name">The challenge</span></a></li>
+                <li><a class="cs-nav__link" href="#problem" data-section-link><span class="cs-nav__number">04</span><span class="cs-nav__name">Problem</span></a></li>
+                <li><a class="cs-nav__link" href="#competitor-analysis" data-section-link><span class="cs-nav__number">05</span><span class="cs-nav__name">Competitor analysis</span></a></li>
+                <li><a class="cs-nav__link" href="#design-direction" data-section-link><span class="cs-nav__number">06</span><span class="cs-nav__name">Design direction</span></a></li>
+                <li><a class="cs-nav__link" href="#site-map" data-section-link><span class="cs-nav__number">07</span><span class="cs-nav__name">Site map</span></a></li>
+                <li><a class="cs-nav__link" href="#website-redesign" data-section-link><span class="cs-nav__number">08</span><span class="cs-nav__name">Website redesign</span></a></li>
+                <li><a class="cs-nav__link" href="#design-system" data-section-link><span class="cs-nav__number">09</span><span class="cs-nav__name">Design system</span></a></li>
+                <li><a class="cs-nav__link" href="#figma-to-webflow" data-section-link><span class="cs-nav__number">10</span><span class="cs-nav__name">Figma to Webflow</span></a></li>
+                <li><a class="cs-nav__link" href="#outcome" data-section-link><span class="cs-nav__number">11</span><span class="cs-nav__name">Outcome</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right column: the case study -->
+        <article class="cs-main" aria-labelledby="cs-title">
+          <header class="cs-intro">
+            <h1 class="cs-title cs-title--wide" id="cs-title">Designing a digital experience for enterprise AI transformation</h1>
+            <dl class="cs-meta">
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Role</dt>
+                <dd>UI/UX Designer,<br> Webflow Developer</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Client</dt>
+                <dd>BigTapp AI</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Timeline</dt>
+                <dd>13 weeks</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Year</dt>
+                <dd>2026</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Services</dt>
+                <dd>UI Design, Webflow Development</dd>
+              </div>
+            </dl>
+            <a class="cs-visit" href="https://www.bigtapp.ai/" target="_blank" rel="noopener noreferrer">
+              <span>Visit BigTapp AI</span><span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="cs-visit__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <figure class="cs-figure cs-figure--hero">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/bigtapp/hero.png" srcset="../assets/images/bigtapp/hero-1320.webp 1320w, ../assets/images/bigtapp/hero.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="2013" alt="Redesigned BigTapp homepage: a dark hero reading “Most enterprise AI just advises. We help yours act, on a foundation you can trust.” with an Ask us how button, followed by a Proven enterprise impact section with four results: 5x faster acquisition, 33% transaction growth, 25% customer lifetime value and 40% efficiency gain" fetchpriority="high">
+              </div>
+            </figure>
+          </header>
+
+          <section class="cs-section" id="context" aria-labelledby="context-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="context-title">Context</h2>
+            <p class="cs-text">BigTapp is an enterprise technology company specializing in data engineering, AI, analytics and intelligent automation. Its solutions help businesses build trusted data foundations and move towards more intelligent, autonomous operations. The goal of this project was to redesign the BigTapp website to better communicate its evolving AI capabilities, simplify complex technical concepts and create a more structured experience for enterprise visitors.</p>
+          </section>
+
+          <section class="cs-section" id="my-role" aria-labelledby="my-role-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="my-role-title">My role</h2>
+            <p class="cs-text">I was involved throughout the redesign process, from evaluating the existing website and identifying areas for improvement to conducting competitor analysis and defining the design direction. My responsibilities included content structuring, designing user flows and page layouts, creating high-fidelity UI designs, creating visual diagrams to explain complex AI concepts, and developing responsive pages in Webflow. I also presented designs through client demos, incorporated feedback and refined the experience based on client requirements. I also used AI-assisted tools to streamline the design-to-development workflow while maintaining design consistency.</p>
+          </section>
+
+          <section class="cs-section" id="challenge" aria-labelledby="challenge-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="challenge-title">The challenge: making enterprise AI understandable</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>Enterprise AI is a complex space. BigTapp offers multiple solutions across data platforms, intelligent automation, AI-driven analytics and agentic AI. However, presenting these capabilities on a website without overwhelming visitors required careful thought.</p>
+              <p>The website needed to do more than showcase services. It needed to help potential clients understand what BigTapp does, how its technologies work together and how they can create business value.</p>
+              <p>Some of the key challenges were:</p>
+            </div>
+            <ol class="cs-points">
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">01</span><p><strong>Complex offerings:</strong> Presenting multiple AI solutions, services and accelerators in a clear and organized way.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">02</span><p><strong>Technical concepts:</strong> Explaining how AI works through accessible content and visuals rather than relying entirely on technical descriptions.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">03</span><p><strong>Information hierarchy:</strong> Helping visitors navigate between the platform, solutions, industries and services.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">04</span><p><strong>Building trust:</strong> Communicating BigTapp's enterprise expertise and capabilities through a credible digital experience.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">05</span><p><strong>Future scalability:</strong> Creating a flexible website structure that could accommodate new solutions and content.</p></li>
+            </ol>
+            <p class="cs-text cs-points-after">The central design question was:<br> How might we make complex enterprise AI solutions easier to understand while helping businesses see the value of adopting them?</p>
+          </section>
+
+          <section class="cs-section" id="problem" aria-labelledby="problem-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="problem-title">Understanding the problem</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>Before moving into the visual design, I focused on understanding the company's offerings and how they needed to be presented to potential clients.</p>
+              <p>BigTapp's website needed to communicate three important things:</p>
+              <ol class="cs-numbered">
+                <li>What BigTapp does and the problems it solves.</li>
+                <li>How its AI platform, solutions and accelerators work together.</li>
+                <li>How businesses can progress from traditional data-driven operations towards greater AI autonomy.</li>
+              </ol>
+              <p>This understanding helped shape the content hierarchy and the overall direction of the redesign.</p>
+            </div>
+          </section>
+
+          <section class="cs-section" id="competitor-analysis" aria-labelledby="competitor-analysis-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="competitor-analysis-title">Competitor analysis</h2>
+            <div class="cs-table-wrap" role="region" aria-labelledby="competitor-analysis-title" tabindex="0">
+              <table class="cs-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Evaluation area</th>
+                    <th scope="col">Tiger Analytics</th>
+                    <th scope="col">Tavant</th>
+                    <th scope="col">Symphony AI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Positioning</th>
+                    <td>AI &amp; analytics expertise</td>
+                    <td>AI-powered transformation</td>
+                    <td>Vertical AI applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Content structure</th>
+                    <td>Service-led</td>
+                    <td>Platform and capability-led</td>
+                    <td>Product and industry-led</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trust building</th>
+                    <td>Expertise and partnerships</td>
+                    <td>Customer outcomes</td>
+                    <td>Enterprise customers &amp; results</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AI communication</th>
+                    <td>Service and solution explanations</td>
+                    <td>Platform capabilities</td>
+                    <td>Platform architecture and applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Key design learning</th>
+                    <td>Clear service categorization</td>
+                    <td>Connect solutions to outcomes</td>
+                    <td>Explain complex products through layers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="cs-label cs-label--accent cs-highlights-title">Key opportunities identified</h3>
+            <ul class="cs-highlights">
+              <li><strong>Clearer positioning:</strong> Communicate BigTapp's value instead of presenting it as a general AI services company.</li>
+              <li><strong>Better information architecture:</strong> Organize services, industries, accelerators and platforms into meaningful sections.</li>
+              <li><strong>Visual explanation of AI:</strong> Use diagrams to explain the Autonomy Ladder, Beeonix architecture and AI workflows.</li>
+              <li><strong>Business-focused storytelling:</strong> Connect technical capabilities to practical enterprise problems and outcomes.</li>
+              <li><strong>Consistent experience:</strong> Create reusable components and page structures across the website.</li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="design-direction" aria-labelledby="design-direction-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="design-direction-title">Design direction &amp; strategy</h2>
+            <p class="cs-text">I approached the redesign by creating a more focused content structure and a consistent visual language.<br> The design direction centered around five principles:</p>
+            <ol class="cs-cards cs-cards--compact">
+              <li class="cs-card cs-card--lavender">
+                <p class="cs-card__number" aria-hidden="true">01</p>
+                <h3 class="cs-card__title">Clarity</h3>
+                <p class="cs-card__text">Make the core value proposition understandable at a glance.</p>
+              </li>
+              <li class="cs-card cs-card--lavender">
+                <p class="cs-card__number" aria-hidden="true">02</p>
+                <h3 class="cs-card__title">Structure</h3>
+                <p class="cs-card__text">Organize complex offerings into logical sections and meaningful pathways.</p>
+              </li>
+              <li class="cs-card cs-card--lavender">
+                <p class="cs-card__number" aria-hidden="true">03</p>
+                <h3 class="cs-card__title">Visual storytelling</h3>
+                <p class="cs-card__text">Use diagrams and illustrations to explain technical AI concepts.</p>
+              </li>
+              <li class="cs-card cs-card--lavender">
+                <p class="cs-card__number" aria-hidden="true">04</p>
+                <h3 class="cs-card__title">Credibility</h3>
+                <p class="cs-card__text">Establish a professional enterprise-focused visual identity.</p>
+              </li>
+              <li class="cs-card cs-card--lavender">
+                <p class="cs-card__number" aria-hidden="true">05</p>
+                <h3 class="cs-card__title">Scalability</h3>
+                <p class="cs-card__text">Create reusable components and page patterns for future expansion.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="site-map" aria-labelledby="site-map-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="site-map-title">Site map</h2>
+            <figure class="cs-figure">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/bigtapp/site-map.png" srcset="../assets/images/bigtapp/site-map-1320.webp 1320w, ../assets/images/bigtapp/site-map.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1370" alt="BigTapp website site map. Home branches into Home page sections (hero and primary CTA, business impact, Autonomy Ladder, platform overview, industries, services, case studies and testimonials, partners, thought leadership, contact form, footer), Platform &amp; Accelerators (Beeonix AI, Cloud Unity, Reference Data Model, RM Companion), Services (strategy and blueprinting, data and platform engineering, AI and decision intelligence, hyper automation and run), Industries (banking and finance, insurance, CPG and retail), Company (about, leadership, contact us), Thought Leadership (articles listing, article pages), Case Studies (listing, services filters) and Supporting pages (privacy policy)" loading="lazy" decoding="async">
+              </div>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="website-redesign" aria-labelledby="website-redesign-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="website-redesign-title">The website redesign</h2>
+            <p class="cs-text">Rather than treating every section as an independent design element, I focused on how the website could guide visitors through BigTapp's capabilities, from understanding its value proposition to exploring its AI platform and solutions.</p>
+
+            <div class="cs-subsection cs-subsection--near">
+              <h3 class="cs-subheading">01. Communicating the core value proposition</h3>
+              <p class="cs-text">The homepage needed to establish what makes BigTapp different from other enterprise AI providers.<br> I worked on a stronger hero section and a clearer content hierarchy to communicate the company's approach to combining trusted data foundations with AI-driven execution.<br> The objective was to help visitors understand the value before exploring the individual services and solutions.</p>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">02. Making the AI autonomy journey easier to understand</h3>
+              <p class="cs-text">One of the important concepts on the website was the journey towards AI autonomy. I designed the Autonomy Ladder as a visual framework to explain how businesses can progress from a governed data foundation to increasingly capable AI operations. Instead of presenting this as a collection of technical terms, the visual hierarchy helps visitors understand each stage.</p>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/bigtapp/autonomy-ladder.png" srcset="../assets/images/bigtapp/autonomy-ladder-1320.webp 1320w, ../assets/images/bigtapp/autonomy-ladder.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1767" alt="“From a data foundation to AI that acts” section: a winding road with six numbered stops, from 01 Governed and trusted data foundation, 02 Quick wins with analytical intelligence, 03 Assist (where most teams are), 04 Recommend and 05 Act with approval to 06 Acts on its own within your rules, with a Book a free consultation button below" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Autonomy Ladder</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">03. Explaining AI through visual storytelling</h3>
+              <p class="cs-text">Complex AI capabilities can be difficult to communicate through text alone. To address this, I worked on AI diagrams and visual representations that explain how different technologies, components and processes connect.<br> These diagrams help visitors understand the underlying concepts without requiring them to interpret lengthy technical descriptions. They also create a consistent visual language for explaining BigTapp's AI capabilities across the website.</p>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-figure-pair cs-figure-pair--wide">
+                  <div class="cs-frame cs-frame--light cs-frame--compact">
+                    <img src="../assets/images/bigtapp/strategy-blueprint.png" srcset="../assets/images/bigtapp/strategy-blueprint-651.webp 651w, ../assets/images/bigtapp/strategy-blueprint.webp 1302w" sizes="(min-width: 1440px) 434px, (min-width: 768px) 32vw, 100vw" width="1302" height="1164" alt="Strategy and blueprinting diagram: a business and AI assessment and a data foundation assessment lead to a target state blueprint, a prioritized roadmap, a first AI use case and finally AI-first to autonomous" loading="lazy" decoding="async">
+                  </div>
+                  <div class="cs-frame cs-frame--light cs-frame--compact">
+                    <img src="../assets/images/bigtapp/beeonix-architecture.png" srcset="../assets/images/bigtapp/beeonix-architecture-651.webp 651w, ../assets/images/bigtapp/beeonix-architecture.webp 1302w" sizes="(min-width: 1440px) 434px, (min-width: 768px) 32vw, 100vw" width="1302" height="1164" alt="Beeonix AI architecture shown as stacked glowing layers: governance, security and observability at the base, then the knowledge foundation, Beeonix AI agents, and solution packs and accelerators at the top, with an arrow labelled Delivers business outcomes" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <figcaption class="cs-caption">AI diagrams</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">04. Presenting Beeonix AI and its architecture</h3>
+              <p class="cs-text">Beeonix AI is BigTapp's enterprise agentic AI platform. Communicating its capabilities required more than a conventional product introduction. I focused on presenting the platform in a structured way, helping visitors understand its architecture, knowledge foundation, agent orchestration, governance and deployment capabilities. The architecture diagram brings these interconnected layers together, making the platform easier to explore and understand.</p>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/bigtapp/beeonix-page.png" srcset="../assets/images/bigtapp/beeonix-page-1320.webp 1320w, ../assets/images/bigtapp/beeonix-page.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="2010" alt="Beeonix AI page: “Every layer enterprise AI needs. One platform.” with a layered platform illustration, then “The two layers that set Beeonix apart” with cards for the EDM and knowledge layer and for hyperscaler-native deployment" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Beeonix AI page</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">05. Organizing services, industries and accelerators</h3>
+              <p class="cs-text">BigTapp serves different industries and offers a wide range of services and reusable accelerators. I worked on organizing these offerings into a consistent page structure, allowing visitors to explore relevant capabilities without navigating through an overwhelming amount of information. Reusable layouts and content patterns also helped maintain consistency across the different pages.</p>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/bigtapp/industries-services.png" srcset="../assets/images/bigtapp/industries-services-1320.webp 1320w, ../assets/images/bigtapp/industries-services.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="2388" alt="Industries section, “Domain depth, not generic AI”, with photo cards for banking and financial, insurance, and retail and CPG, followed by the services section, “Strategy to run. One partner”, with four cards: strategy and blueprinting, data platform engineering, AI and decision intelligence, and hyper-automation and run" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Industries &amp; services section</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/bigtapp/nav-bar.png" srcset="../assets/images/bigtapp/nav-bar-1320.webp 1320w, ../assets/images/bigtapp/nav-bar.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="867" alt="Open Platform and Accelerators menu in the site navigation, listing the Beeonix AI platform and the Cloud Unity, Reference Data Model and RM Companion accelerators, with a “Not sure where to start?” panel and a Get started link" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Nav bar</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">06. Building trust through proof points</h3>
+              <p class="cs-text">For an enterprise-focused website, credibility is essential. I incorporated dedicated sections for business outcomes, customer stories, industry expertise and technology partnerships. These elements help visitors connect BigTapp's technical capabilities with real-world business applications.</p>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--light">
+                  <img src="../assets/images/bigtapp/proof-points.png" srcset="../assets/images/bigtapp/proof-points-1760.webp 1760w, ../assets/images/bigtapp/proof-points.webp 3520w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="3520" height="2045" alt="Proof point sections from the site: “Built for the enterprises everyone else retrofits for” differentiator cards, a Meet our leaders section, “Numbers over narratives” customer stories with results of 60%, 40% and 70%, and “IP-led. Domain-deep. Tech-strong.” with company figures such as 19 years, 12 global locations and 3000+ people" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="design-system" aria-labelledby="design-system-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="design-system-title">Design system</h2>
+            <p class="cs-text">I developed a reusable design system to maintain consistency across the website and support future expansion.</p>
+            <figure class="cs-figure cs-figure--after-text">
+              <img class="cs-panel" src="../assets/images/bigtapp/design-system.png" srcset="../assets/images/bigtapp/design-system-1320.webp 1320w, ../assets/images/bigtapp/design-system.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1392" alt="Webflow variables panel for the BigTapp site, showing the colour scheme collection: background, text-heading, text-body, text-muted, border and accent tokens defined for base, gray, tint, dark, charcoal and overlay modes" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="figma-to-webflow" aria-labelledby="figma-to-webflow-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="figma-to-webflow-title">From Figma to Webflow</h2>
+            <p class="cs-text">The project extended beyond the design stage into Webflow development. I worked on translating the Figma designs into a responsive website, building reusable components and preparing page structures for scalable content management. I also explored an <strong>AI-assisted workflow</strong> using <strong>Claude Code with Figma, Relume and Webflow MCP</strong> integrations. This helped connect the design and development process, making it easier to translate layouts, reuse components and refine the implementation while maintaining design consistency.</p>
+            <figure class="cs-figure cs-figure--after-text">
+              <div class="cs-frame cs-frame--light">
+                <img src="../assets/images/bigtapp/mobile-view.png" srcset="../assets/images/bigtapp/mobile-view-1760.webp 1760w, ../assets/images/bigtapp/mobile-view.webp 3520w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="3520" height="1980" alt="A row of mobile screens from the responsive BigTapp site: a client testimonial, partner logos, the Beeonix AI pages, customer stories, the layered platform illustration and the open mobile menu" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="cs-caption">Mobile view</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="outcome" aria-labelledby="outcome-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="outcome-title">Outcome &amp; reflection</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>The redesign established a more structured digital experience for presenting BigTapp's AI capabilities, services and solutions. The work included a redesigned homepage, reusable page patterns, accelerator page templates, visual explanations of AI concepts and a scalable design system, alongside Webflow implementation.</p>
+              <p>One of the most valuable parts of this project was learning how to translate technically complex ideas into visual experiences that are easier for people to understand. It also gave me the opportunity to explore how AI tools and design-to-development integrations can support a more efficient workflow without compromising design quality.</p>
+            </div>
+          </section>
+        </article>
+      </div>
     </div>
+
+    <!-- Next case study -->
+    <section class="cs-next" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cs-layout cs-layout--next">
+          <div class="cs-aside" aria-hidden="true"></div>
+          <div class="cs-next__card">
+            <div class="cs-next__body">
+              <p class="cs-next__label">Next up</p>
+              <h2 class="cs-next__title" id="next-title">
+                <a class="cs-next__link" href="headache-triage.html">Headache Triage: AI-assisted clinical assessment</a>
+              </h2>
+              <p class="cs-next__desc">Creating an accessible symptom assessment experience with guided questions and structured information for clinicians.</p>
+            </div>
+            <span class="cs-next__cta" aria-hidden="true">Read next <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
