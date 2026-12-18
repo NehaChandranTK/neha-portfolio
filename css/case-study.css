@@ -1014,3 +1014,130 @@ main > .container > .cs-layout {
     margin-top: 1.5rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Headache Triage
+   -------------------------------------------------------------------------- */
+
+.cs-card--teal {
+  background-color: var(--color-surface-teal);
+}
+
+.cs-card--teal .cs-card__number,
+.cs-card--teal .cs-card__icon {
+  color: var(--color-accent-teal);
+}
+
+.cs-frame--teal {
+  border-width: 2px;
+  border-color: var(--color-frame-teal);
+}
+
+.cs-decisions--teal .cs-decisions__row dd {
+  background-color: var(--color-surface-teal);
+}
+
+/* Card titles: 24px lines, a single line fits the 285px card */
+.cs-card--teal .cs-card__title {
+  margin-top: 1.625rem;
+  margin-right: -0.5rem;
+  line-height: var(--leading-base);
+}
+
+.cs-card--teal .cs-card__text {
+  margin-top: 1.1875rem;
+}
+
+/* Project details whose values wrap onto two 20px lines */
+.cs-meta--compact dd {
+  line-height: var(--leading-sm);
+}
+
+/* Smaller label on the visit button */
+.cs-visit--small {
+  font-size: var(--text-xs);
+}
+
+/* Text that follows a row of cards */
+.cs-cards-after {
+  margin-top: 2.1875rem;    /* 35px */
+}
+
+/* Paragraph that starts a new block after a captioned image */
+.cs-text--after-figure {
+  margin-top: 3rem;
+}
+
+/* Feature cards with an icon instead of a number */
+.cs-cards--features .cs-card {
+  min-height: 15.25rem;     /* 244px */
+}
+
+.cs-card__icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Design decisions with a longer explanation column */
+.cs-decisions--explained .cs-decisions__head,
+.cs-decisions--explained .cs-decisions__row {
+  grid-template-columns: 18.75rem minmax(0, 1fr); /* 300px label column */
+}
+
+.cs-decisions--explained .cs-decisions__row dt,
+.cs-decisions--explained .cs-decisions__row dd {
+  display: flex;
+  align-items: center;
+  min-height: 4.25rem;      /* 68px */
+  padding: 0.875rem 1rem;
+  line-height: var(--leading-sm);
+}
+
+@media (max-width: 63.9375rem) {
+  .cs-decisions--explained .cs-decisions__head,
+  .cs-decisions--explained .cs-decisions__row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .cs-cards--features .cs-card {
+    min-height: 0;
+  }
+
+  .cs-text--after-figure {
+    margin-top: 2.5rem;
+  }
+
+  /* Each decision stacks above its explanation */
+  .cs-decisions--explained .cs-decisions__head {
+    display: none;
+  }
+
+  .cs-decisions--explained .cs-decisions__list {
+    margin-top: 0;
+    gap: 0.75rem;
+  }
+
+  .cs-decisions--explained .cs-decisions__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+
+  .cs-decisions--explained .cs-decisions__row dt,
+  .cs-decisions--explained .cs-decisions__row dd {
+    min-height: 0;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .cs-decisions--explained .cs-decisions__row dt {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+/* Next up description that wraps at 632px instead of 592px */
+.cs-next__desc--wide {
+  max-width: 39.5rem;
+}

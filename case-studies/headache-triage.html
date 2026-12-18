@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Headache Triage: AI-assisted clinical assessment | Neha Chandran T K</title>
+  <title>Headache Triage: AI-driven patient headache triage | Neha Chandran T K</title>
+  <meta name="description" content="Case study: an AI-driven web and mobile headache assessment for Erin Health. A guided SNNOOP10 red-flag questionnaire, AI-assisted triage with a medical LLM and rules engine, and clear reports for patients and physicians.">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/placeholder.css">
+  <link rel="stylesheet" href="../css/case-study.css">
 
   <script src="../js/main.js" defer></script>
 </head>
@@ -39,17 +40,290 @@
     <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
+  <main id="main">
     <div class="container">
-      <p class="eyebrow">Case study</p>
-      <h1 class="placeholder__title">Headache Triage: AI-assisted clinical assessment</h1>
-      <p class="placeholder__text">This case study is coming soon.</p>
-      <a class="text-link placeholder__back" href="../index.html#work-headache-triage">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to selected works</span>
-      </a>
+      <div class="cs-layout">
+        <!-- Left column: back link and the sticky list of sections -->
+        <div class="cs-aside">
+          <div class="cs-aside__inner">
+            <a class="text-link cs-back" href="../index.html#work">
+              <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="text-link__label">Back to work</span>
+            </a>
+            <nav class="cs-nav" aria-label="Case study sections">
+              <ol class="cs-nav__list">
+                <li><a class="cs-nav__link" href="#context" data-section-link aria-current="true"><span class="cs-nav__number">01</span><span class="cs-nav__name">Context</span></a></li>
+                <li><a class="cs-nav__link" href="#my-role" data-section-link><span class="cs-nav__number">02</span><span class="cs-nav__name">My role</span></a></li>
+                <li><a class="cs-nav__link" href="#challenge" data-section-link><span class="cs-nav__number">03</span><span class="cs-nav__name">The challenge</span></a></li>
+                <li><a class="cs-nav__link" href="#project-goals" data-section-link><span class="cs-nav__number">04</span><span class="cs-nav__name">Project goals</span></a></li>
+                <li><a class="cs-nav__link" href="#design-decisions" data-section-link><span class="cs-nav__number">05</span><span class="cs-nav__name">Design decisions</span></a></li>
+                <li><a class="cs-nav__link" href="#solution" data-section-link><span class="cs-nav__number">06</span><span class="cs-nav__name">The solution</span></a></li>
+                <li><a class="cs-nav__link" href="#mobile-screens" data-section-link><span class="cs-nav__number">07</span><span class="cs-nav__name">Mobile screens</span></a></li>
+                <li><a class="cs-nav__link" href="#next-steps" data-section-link><span class="cs-nav__number">08</span><span class="cs-nav__name">Next steps</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right column: the case study -->
+        <article class="cs-main" aria-labelledby="cs-title">
+          <header class="cs-intro">
+            <h1 class="cs-title" id="cs-title">AI-driven patient headache triage</h1>
+            <dl class="cs-meta cs-meta--compact">
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Role</dt>
+                <dd>UI/UX Designer</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Client</dt>
+                <dd>Erin Health</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Timeline</dt>
+                <dd>3 weeks</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Year</dt>
+                <dd>2025</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Services</dt>
+                <dd>UI Design, Responsive Design</dd>
+              </div>
+            </dl>
+            <a class="cs-visit cs-visit--small" href="https://erin.health/" target="_blank" rel="noopener noreferrer">
+              <span>Visit Erin Health</span><span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="cs-visit__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <figure class="cs-figure cs-figure--hero">
+              <div class="cs-frame cs-frame--teal">
+                <img src="../assets/images/headache-triage/hero.png" srcset="../assets/images/headache-triage/hero-1320.webp 1320w, ../assets/images/headache-triage/hero.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1737" alt="Erin Health assessment, step 3 of 5, Screening part 1. A stepper on the left lists Personal information and Medical history as done, then Type 1 parts 1 to 3. The form asks how many types of headache the patient has, shows a note explaining that each type is assessed separately, then lists symptom checkboxes such as fever, chills, night sweats and severe neck stiffness, with Previous and Save &amp; continue buttons" fetchpriority="high">
+              </div>
+            </figure>
+          </header>
+
+          <section class="cs-section" id="context" aria-labelledby="context-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="context-title">Context</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>This AI-driven web and mobile experience was designed for a UK-based headache care provider to help patients provide comprehensive information about their headaches before meeting a physician.</p>
+              <p>The Headache Triage POC guides patients through a plain-English, structured questionnaire designed to capture key headache information, including SNNOOP10 red-flag indicators. Behind the experience, a combination of a medical LLM and rules engine analyzes the collected information and generates a color-coded triage recommendation to support physicians in quickly understanding the patient's condition. The POC explored how AI could make headache assessment more structured, accessible, and efficient for both patients and physicians.</p>
+            </div>
+          </section>
+
+          <section class="cs-section" id="my-role" aria-labelledby="my-role-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="my-role-title">My role</h2>
+            <p class="cs-text">I worked as a UI/UX Designer, contributing to the project from understanding the requirements to refining the final designs. My responsibilities included identifying UX challenges, defining user flows, designing the patient assessment and physician dashboard interfaces, and creating responsive web and mobile experiences. I also prepared and presented design concepts during client demos, gathered feedback and refined the designs based on client requirements. Throughout the process, I focused on making complex clinical information easier to provide, understand and review.</p>
+          </section>
+
+          <section class="cs-section" id="challenge" aria-labelledby="challenge-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="challenge-title">The challenge</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>Headache assessment involves detailed questionnaires covering multiple symptoms, medical history, and potential red-flag indicators. Collecting this information during appointments can be time-consuming, reducing the time available for meaningful clinical discussion and potentially delaying the identification of urgent cases.</p>
+              <p>Patients may also struggle to remember or communicate all the details needed for a comprehensive assessment, resulting in incomplete or inconsistent responses that can make it harder for physicians to build a complete understanding of the patient's condition and make informed decisions.</p>
+            </div>
+            <ol class="cs-cards cs-cards--compact">
+              <li class="cs-card cs-card--teal">
+                <p class="cs-card__number" aria-hidden="true">01</p>
+                <h3 class="cs-card__title">Time-consuming assessments</h3>
+                <p class="cs-card__text">Detailed questionnaires take up valuable appointment time.</p>
+              </li>
+              <li class="cs-card cs-card--teal">
+                <p class="cs-card__number" aria-hidden="true">02</p>
+                <h3 class="cs-card__title">Incomplete information</h3>
+                <p class="cs-card__text">Patients may struggle to recall and communicate all their symptoms.</p>
+              </li>
+              <li class="cs-card cs-card--teal">
+                <p class="cs-card__number" aria-hidden="true">03</p>
+                <h3 class="cs-card__title">Complex clinical review</h3>
+                <p class="cs-card__text">Physicians need clear, structured information to make informed decisions.</p>
+              </li>
+            </ol>
+            <p class="cs-text cs-cards-after">The challenge was to design a patient-friendly experience that could systematically collect detailed clinical information without making the assessment feel overwhelming, while presenting the resulting information in a structured format that physicians could quickly understand and act upon.</p>
+          </section>
+
+          <section class="cs-section" id="project-goals" aria-labelledby="project-goals-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="project-goals-title">Project goals</h2>
+            <p class="cs-text">The goal was to create a simple and accessible assessment experience that:</p>
+            <ol class="cs-points">
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">01</span><p>Makes detailed headache information easier for patients to provide</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">02</span><p>Captures important clinical and SNNOOP10 red-flag information</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">03</span><p>Allows patients to complete the assessment at their own pace</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">04</span><p>Provides physicians with structured information before consultation</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">05</span><p>Uses AI to support initial triage and generate useful reports</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">06</span><p>Clearly communicates recommendations without replacing clinical judgment</p></li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="design-decisions" aria-labelledby="design-decisions-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="design-decisions-title">Design decisions</h2>
+            <div class="cs-decisions cs-decisions--explained cs-decisions--teal">
+              <div class="cs-decisions__head" aria-hidden="true">
+                <p class="cs-label">Design decision</p>
+                <p class="cs-label">Explanation</p>
+              </div>
+              <dl class="cs-decisions__list">
+                <div class="cs-decisions__row">
+                  <dt>Progressive disclosure</dt>
+                  <dd>Present questions in manageable stages instead of overwhelming patients with a lengthy form.</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt>Clear visual hierarchy</dt>
+                  <dd>Use headings, labels, spacing and grouping to make complex information easier to scan.</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt>Consistent navigation</dt>
+                  <dd>Maintain a predictable assessment flow with clear stepper indicators across the five stages.</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt>Accessible visual design</dt>
+                  <dd>Use soft, light colors and balanced contrast to create a calm, comfortable interface for patients who may be experiencing headaches.</dd>
+                </div>
+                <div class="cs-decisions__row">
+                  <dt>Color-coded information</dt>
+                  <dd>Use distinct colors to highlight important findings and triage recommendations, making reports easier to interpret.</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="cs-section" id="solution" aria-labelledby="solution-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="solution-title">The solution</h2>
+            <p class="cs-text">I designed a structured web and mobile assessment experience that makes a clinically detailed headache questionnaire easier for patients to complete while providing physicians with structured information before consultation. The experience combines a patient-friendly questionnaire, AI-assisted triage, and tailored clinical reports.</p>
+
+            <div class="cs-subsection cs-subsection--near">
+              <h3 class="cs-subheading">01. Patient assessment experience</h3>
+              <div class="cs-text cs-text--spaced">
+                <p>The patient-facing experience was designed to make a detailed clinical assessment easier to complete.</p>
+                <p>Key design decisions:</p>
+              </div>
+              <ul class="cs-cards cs-cards--features">
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4v16h10V4H7ZM6 2h12c.552 0 1 .448 1 1v18c0 .552-.448 1-1 1H6c-.552 0-1-.448-1-1V3c0-.552.448-1 1-1Zm6 15a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+                  <h4 class="cs-card__title">Web &amp; mobile experience</h4>
+                  <p class="cs-card__text">A responsive assessment experience that allows patients to complete the questionnaire across web and mobile.</p>
+                </li>
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 22H4c-.552 0-1-.448-1-1V3c0-.552.448-1 1-1h16c.552 0 1 .448 1 1v18c0 .552-.448 1-1 1Zm-1-2V4H5v16h14ZM8 7h8v2H8V7Zm0 4h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
+                  <h4 class="cs-card__title">Clear stepper indication</h4>
+                  <p class="cs-card__text">Break a detailed questionnaire into manageable steps, with clear progress indicators and simple language.</p>
+                </li>
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 2c.552 0 1 .448 1 1v4c0 .552-.448 1-1 1H8v2h5V9c0-.552.448-1 1-1h6c.552 0 1 .448 1 1v4c0 .552-.448 1-1 1h-6c-.552 0-1-.448-1-1v-1H8v6h5v-1c0-.552.448-1 1-1h6c.552 0 1 .448 1 1v4c0 .552-.448 1-1 1h-6c-.552 0-1-.448-1-1v-1H7c-.552 0-1-.448-1-1V8H4c-.552 0-1-.448-1-1V3c0-.552.448-1 1-1h6Zm9 16h-4v2h4v-2Zm0-8h-4v2h4v-2ZM9 4H5v2h4V4Z"/></svg>
+                  <h4 class="cs-card__title">Conditional questions</h4>
+                  <p class="cs-card__text">Displays relevant follow-up questions based on patient responses, keeping the form focused and manageable.</p>
+                </li>
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 19v-6h10v6h2V7.828L16.172 5H5v14h2ZM4 3h13l4 4v13c0 .552-.448 1-1 1H4c-.552 0-1-.448-1-1V4c0-.552.448-1 1-1Zm5 12v4h6v-4H9Z"/></svg>
+                  <h4 class="cs-card__title">Auto-save</h4>
+                  <p class="cs-card__text">Patients can pause the assessment and return later without losing their responses.</p>
+                </li>
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 7V3c0-.552.448-1 1-1h13c.552 0 1 .448 1 1v13c0 .552-.448 1-1 1h-4v3.993c0 .556-.449 1.007-1.007 1.007H3.007A1.006 1.006 0 0 1 2 20.993l.003-12.986C2.003 7.451 2.452 7 3.01 7H7Zm2 0h6.993C16.549 7 17 7.449 17 8.007V15h3V4H9v3Zm-5 2 .003 11H15V9H4Zm4.503 9-3.536-3.536 1.414-1.414 2.122 2.121 4.242-4.242 1.414 1.414L8.503 18Z"/></svg>
+                  <h4 class="cs-card__title">Multiple headache types</h4>
+                  <p class="cs-card__text">Guides patients through a separate assessment for each selected headache type, starting with their most bothersome one.</p>
+                </li>
+                <li class="cs-card cs-card--teal">
+                  <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 1 8.219 1.824c.457.102.781.508.781.977v9.988a6 6 0 0 1-2.672 4.992L12 23l-6.328-4.219A6 6 0 0 1 3 13.79V3.8c0-.469.324-.875.781-.977L12 1Zm0 2.047L5 4.605v9.184a4 4 0 0 0 1.781 3.328L12 20.598l5.219-3.481A4 4 0 0 0 19 13.79V4.605l-7-1.558Zm4.453 5.176 1.414 1.414L11.504 16l-4.242-4.242 1.414-1.414 2.824 2.828 4.953-4.949Z"/></svg>
+                  <h4 class="cs-card__title">Secure &amp; anonymous</h4>
+                  <p class="cs-card__text">The POC was designed without collecting personally identifiable information.</p>
+                </li>
+              </ul>
+
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/sign-up.png" srcset="../assets/images/headache-triage/sign-up-1320.webp 1320w, ../assets/images/headache-triage/sign-up.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Erin Health sign up screen. On the left, a photo of a woman sitting on a cliff at sunset with the line “Track headaches today, feel better tomorrow.” On the right, a Sign up for an account form with first name, last name, email, phone number and password fields, a terms checkbox and a Sign up button" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Sign up</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/medical-history.png" srcset="../assets/images/headache-triage/medical-history-1320.webp 1320w, ../assets/images/headache-triage/medical-history.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Step 2 of 5, Medical history. The patient lists previous medical investigations, each with an investigation dropdown, a day, month and year for when it was done and a field for any abnormalities found, plus an Add new investigation button" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Medical history</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/screening-part-2.png" srcset="../assets/images/headache-triage/screening-part-2-1320.webp 1320w, ../assets/images/headache-triage/screening-part-2.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Step 4 of 5, Screening part 2. Red flag questions with yes or no answers, such as whether the headache started suddenly and reached its worst intensity within one minute, when it started, and whether its nature has changed in the last three months, with a follow-up text field asking how" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">SNNOOP10 red flag screening: Headache type 1, part 2</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/screening-part-3.png" srcset="../assets/images/headache-triage/screening-part-3-1320.webp 1320w, ../assets/images/headache-triage/screening-part-3.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Visual symptom picker asking “Do you recognise any of the different options as the visual symptoms you experience before your headache?” A numbered grid of the same hot air balloon photo shows a different visual disturbance in each tile, such as a bright flash, blur, zigzag lines, dark spots, sparkles and a dark side of vision" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">SNNOOP10 red flag screening: Headache type 1, part 3</figcaption>
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">02. AI-assisted triage</h3>
+              <ul class="cs-text cs-bullets">
+                <li><strong>Medical LLM analysis</strong> — A medical LLM analyzes the collected information to support the initial assessment and triage of potential urgency.</li>
+                <li><strong>Rules-based analysis</strong> — A rules engine works alongside the LLM to evaluate relevant clinical criteria and support the triage process.</li>
+              </ul>
+              <figure class="cs-figure cs-figure--after-text">
+                <img class="cs-panel" src="../assets/images/headache-triage/triage-diagram.png" srcset="../assets/images/headache-triage/triage-diagram-1320.webp 1320w, ../assets/images/headache-triage/triage-diagram.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1170" alt="AI-assisted triage flow. Patient responses (symptoms, medical history and red flags) go to two parallel steps: a medical LLM that analyzes the collected information and a rules engine that evaluates clinical criteria. Both feed the AI-assisted triage output: color-coded recommendations and structured findings" loading="lazy" decoding="async">
+              </figure>
+            </div>
+
+            <div class="cs-subsection">
+              <h3 class="cs-subheading">03. AI-generated clinical reports</h3>
+              <p class="cs-text"><strong>Reports for patients</strong> — Presents assessment results in a calm, reassuring and easy-to-understand tone. It communicates the findings clearly, along with relevant recommendations and guidance on when to seek further medical attention, without causing unnecessary fear or anxiety.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/patient-result.png" srcset="../assets/images/headache-triage/patient-result-1320.webp 1320w, ../assets/images/headache-triage/patient-result.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Your headache assessment results. A likely headache type card rated Moderate, an analysis suggesting features consistent with migraine, a pink important advisory listing a sudden, extreme onset and new headaches after age 60 with a recommendation to seek prompt medical attention, and green recommendations for care" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Patient's assessment result</figcaption>
+              </figure>
+              <p class="cs-text cs-text--after-figure"><strong>Reports for physicians</strong> — Generates a structured overview of the patient's headache history and relevant findings, giving physicians access to detailed information before the consultation and reducing the need to collect the same information during the appointment.</p>
+              <figure class="cs-figure cs-figure--after-text">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/physician-dashboard.png" srcset="../assets/images/headache-triage/physician-dashboard-1320.webp 1320w, ../assets/images/headache-triage/physician-dashboard.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Physician dashboard greeting the physician, with totals of 124 submissions and 27 pending, a patient search and a table of submissions showing patient name, ID, age, submitted date, a Mild, Moderate or Severe severity tag and an action to open each report" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Physician's dashboard</figcaption>
+              </figure>
+              <figure class="cs-figure cs-figure--screen">
+                <div class="cs-frame cs-frame--teal">
+                  <img src="../assets/images/headache-triage/physician-report.png" srcset="../assets/images/headache-triage/physician-report-1320.webp 1320w, ../assets/images/headache-triage/physician-report.webp 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1899" alt="Patient headache assessment clinician report for a 65-year-old male patient. A headache history summary table covers onset, frequency, pain characteristics, associated symptoms and response to medications, followed by a pink red flags panel and the start of a differential diagnosis" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="cs-caption">Physician's report screen</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="mobile-screens" aria-labelledby="mobile-screens-title" tabindex="-1" data-section>
+            <h2 class="cs-heading cs-heading--media" id="mobile-screens-title">Mobile screens</h2>
+            <figure class="cs-figure">
+              <img src="../assets/images/headache-triage/mobile-screens.png" srcset="../assets/images/headache-triage/mobile-screens-1327.webp 1327w, ../assets/images/headache-triage/mobile-screens.webp 2655w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2655" height="3489" alt="Six mobile screens: log in, a Track your headaches welcome screen with an illustration and a Start assessment button, Personal information with a horizontal stepper, Screening part 2 questions, the visual symptom picker grid and the assessment results with the likely headache type and analysis" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="next-steps" aria-labelledby="next-steps-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="next-steps-title">Next steps</h2>
+            <p class="cs-text">The next steps would focus on validating the POC with real users and healthcare professionals, refining the assessment flow based on feedback, and further improving the AI-generated reports and triage experience.<br> The concept could then be expanded into a production-ready patient assessment platform with additional headache assessment capabilities and integrations.</p>
+          </section>
+        </article>
+      </div>
     </div>
+
+    <!-- Next case study -->
+    <section class="cs-next" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cs-layout cs-layout--next">
+          <div class="cs-aside" aria-hidden="true"></div>
+          <div class="cs-next__card">
+            <div class="cs-next__body">
+              <p class="cs-next__label">Next up</p>
+              <h2 class="cs-next__title" id="next-title">
+                <a class="cs-next__link" href="gab-a-doc.html">Gab a Doc: Researching a more connected healthcare experience</a>
+              </h2>
+              <p class="cs-next__desc cs-next__desc--wide">Exploring user needs and simplifying the healthcare appointment journey through intuitive experiences that connect patients with the right healthcare providers.</p>
+            </div>
+            <span class="cs-next__cta" aria-hidden="true">Read next <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
