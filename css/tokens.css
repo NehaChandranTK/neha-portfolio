@@ -33,6 +33,10 @@
   --color-surface-teal: #e8f4f6;    /* Headache Triage cards and explanations */
   --color-accent-teal: #137485;     /* Headache Triage card numbers and icons */
   --color-frame-teal: #71888e;      /* Headache Triage screenshot frames */
+  --color-surface-mint: #e9f6f4;    /* Gab a Doc cards and comparison column */
+  --color-accent-petrol: #0d6c82;   /* Gab a Doc numbers and icons */
+  --color-surface-cream: #fdf8eb;   /* Gab a Doc Zocdoc comparison column */
+  --color-border-control: #b1b1b1;  /* disabled slider buttons */
 
   /* Typography */
   --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;

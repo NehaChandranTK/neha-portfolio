@@ -1141,3 +1141,580 @@ main > .container > .cs-layout {
 .cs-next__desc--wide {
   max-width: 39.5rem;
 }
+
+/* --------------------------------------------------------------------------
+   Gab a Doc
+   -------------------------------------------------------------------------- */
+
+/* Project details centred on the row, so a two-line value spreads
+   above and below the others */
+.cs-meta--centered {
+  align-items: center;
+}
+
+.cs-meta--centered dd {
+  margin-top: 0.4375rem;
+}
+
+.cs-meta--centered + .cs-figure--hero {
+  margin-top: 1.4375rem;    /* 23px */
+}
+
+/* Mint cards with petrol numbers and icons */
+.cs-card--mint {
+  background-color: var(--color-surface-mint);
+}
+
+.cs-card--mint .cs-card__number,
+.cs-card--mint .cs-card__icon {
+  color: var(--color-accent-petrol);
+}
+
+.cs-card--mint .cs-card__title {
+  margin-top: 1.5rem;
+  line-height: var(--leading-base);
+}
+
+.cs-card--mint .cs-card__text {
+  margin-top: 1rem;
+}
+
+/* "Key problem areas": four cards, two per row */
+.cs-problems-title {
+  margin-top: 2.5rem;
+  color: var(--color-text-secondary);
+}
+
+.cs-cards--problems {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.875rem;
+}
+
+.cs-cards--problems .cs-card {
+  min-height: 14.875rem;    /* 238px */
+  padding-right: 1rem;
+}
+
+.cs-cards--considerations .cs-card {
+  min-height: 16.1875rem;   /* 259px */
+}
+
+/* Research approach steps */
+.cs-traits--mint {
+  margin-top: 1.75rem;
+}
+
+.cs-traits--mint .cs-trait__number {
+  color: var(--color-accent-petrol);
+}
+
+/* Comparison table: three tinted columns. Rows become stacked cards on phones. */
+.cs-compare {
+  max-width: 55rem;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cs-compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  text-align: left;
+}
+
+.cs-compare__table th,
+.cs-compare__table td {
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+  font-weight: var(--font-weight-regular);
+}
+
+.cs-compare__table tr > :first-child {
+  width: 28.125%;           /* 247 of 880px */
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.cs-compare__table tr > :nth-child(2) {
+  width: 35.9375%;          /* 316 of 880px */
+  border-left: 1px solid var(--color-border);
+  background-color: var(--color-surface-cream);
+  color: var(--color-text-secondary);
+}
+
+.cs-compare__table tr > :nth-child(3) {
+  border-left: 1px solid var(--color-border);
+  background-color: var(--color-surface-mint);
+  color: var(--color-text-secondary);
+}
+
+.cs-compare__table thead th {
+  height: 3.9375rem;        /* 63px */
+  border-top: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-sm);
+  color: var(--color-text);
+}
+
+.cs-compare__table thead th:first-child {
+  font-weight: var(--font-weight-medium);
+}
+
+.cs-compare__table tbody tr {
+  height: 3.8125rem;        /* 61px */
+}
+
+.cs-compare__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: -0.25rem;
+}
+
+.cs-compare__logo {
+  flex-shrink: 0;
+  width: 2.25rem;           /* 36px */
+  height: 2.25rem;
+}
+
+.cs-compare__name {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.cs-compare__brand .cs-compare__name {
+  font-weight: var(--font-weight-bold);
+}
+
+.cs-compare__sub {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* Persona cards: four in a 2 x 2 grid */
+.cs-personas--gab {
+  margin-top: 2rem;
+}
+
+.cs-personas--gab .cs-persona__text,
+.cs-personas--gab .cs-persona__outcome {
+  max-width: 23.5rem;
+}
+
+/* Journey maps: light bordered panels */
+.cs-figure--journey {
+  margin-top: 2rem;
+}
+
+.cs-figure--journey + .cs-figure--journey {
+  margin-top: 2.4375rem;
+}
+
+.cs-panel--bordered {
+  border: 1px solid var(--color-border);
+}
+
+.cs-figure--flow,
+.cs-figure--ia {
+  margin-top: 2rem;
+}
+
+/* MoSCoW board: four tinted columns. The design shows the board scaled
+   down, so its type is smaller than elsewhere on desktop; it grows again on
+   tablets and phones. Columns 2 to 4 keep their portal headings level. */
+.cs-moscow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0.5625rem;    /* 9px */
+  max-width: 55rem;
+  margin-top: 2rem;
+  --moscow-bg: #f3f3fb;
+  --moscow-band: #e4e1f5;
+  --moscow-accent: #341ab5;
+}
+
+.cs-moscow__col {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background-color: var(--moscow-bg);
+}
+
+.cs-moscow__col--should {
+  --moscow-bg: #eff3f8;
+  --moscow-band: #dce6f5;
+  --moscow-accent: #2561b0;
+}
+
+.cs-moscow__col--could {
+  --moscow-bg: #fff7e9;
+  --moscow-band: #fcecce;
+  --moscow-accent: #8b6320;
+}
+
+.cs-moscow__col--wont {
+  --moscow-bg: #f9fbfd;
+  --moscow-band: #e4e9ee;
+  --moscow-accent: #627280;
+}
+
+.cs-moscow__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  min-height: 2.875rem;     /* 46px */
+  padding: 0.25rem 0.625rem;
+}
+
+.cs-moscow__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.375rem;          /* 22px */
+  height: 1.375rem;
+  border-radius: 50%;
+  background-color: var(--moscow-band);
+  color: var(--moscow-accent);
+}
+
+.cs-moscow__icon svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.cs-moscow__title {
+  font-size: 0.875rem;      /* 14px */
+  font-weight: var(--font-weight-medium);
+  line-height: 1.0625rem;
+}
+
+.cs-moscow__sub {
+  font-size: 0.59375rem;    /* 9.5px */
+  line-height: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.cs-moscow__group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.96875rem;   /* 31.5px */
+  padding: 0.25rem 0.625rem;
+  background-color: var(--moscow-band);
+  font-size: 0.640625rem;   /* 10.25px */
+  font-weight: var(--font-weight-regular);
+  line-height: 0.875rem;
+}
+
+.cs-moscow__group-icon {
+  flex-shrink: 0;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  color: var(--moscow-accent);
+}
+
+.cs-moscow__list {
+  flex-grow: 1;
+  padding: 0.5rem 0.625rem 0.625rem 1.3125rem;
+  list-style: disc;
+  font-size: 0.59375rem;    /* 9.5px */
+  line-height: 0.875rem;    /* 14px */
+  color: var(--color-text-secondary);
+}
+
+.cs-moscow__list:last-child {
+  padding-bottom: 1rem;
+}
+
+/* Columns 2 to 4: fixed rows so the portal headings line up */
+@media (min-width: 64rem) {
+  .cs-moscow__col:not(.cs-moscow__col--must) .cs-moscow__list {
+    flex-grow: 0;
+  }
+
+  .cs-moscow__col:not(.cs-moscow__col--must) .cs-moscow__list:nth-of-type(1) {
+    min-height: 9.84375rem; /* 157.5px */
+  }
+
+  .cs-moscow__col:not(.cs-moscow__col--must) .cs-moscow__list:nth-of-type(2) {
+    min-height: 12.46875rem; /* 199.5px */
+  }
+}
+
+/* Screen sliders */
+.cs-screens {
+  margin-top: 3.25rem;
+}
+
+.cs-screens__title {
+  margin-bottom: 1.75rem;
+}
+
+.cs-slider {
+  max-width: 55rem;
+}
+
+.cs-slider__viewport {
+  overflow: hidden;
+}
+
+.cs-slider__track {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cs-slider__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-slider__controls {
+  display: none;
+}
+
+/* With JavaScript: one screen at a time, moved with the buttons */
+.js .cs-slider__track {
+  flex-direction: row;
+  gap: 0;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.js .cs-slider__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.js .cs-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.125rem;     /* 18px */
+  padding-top: 1.0625rem;   /* 17px */
+  border-top: 1px solid var(--color-border);
+}
+
+.cs-slider__counter {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.cs-slider__current {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.cs-slider__buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cs-slider__button {
+  display: grid;
+  place-items: center;
+  width: 3.125rem;          /* 50px */
+  height: 3.125rem;
+  border: 1px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.cs-slider__button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cs-slider__button:disabled {
+  border-color: var(--color-border-control);
+  color: var(--color-border-control);
+  cursor: default;
+}
+
+.cs-slider__button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Hover and keyboard focus: filled black with a white arrow */
+.cs-slider__button:not(:disabled):hover,
+.cs-slider__button:not(:disabled):focus-visible {
+  background-color: var(--color-button-bg);
+  border-color: var(--color-button-bg);
+  color: var(--color-button-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .cs-slider__track {
+    transition: none;
+  }
+}
+
+@media (max-width: 63.9375rem) {
+  .cs-moscow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .cs-moscow__head {
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .cs-moscow__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .cs-moscow__icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .cs-moscow__title {
+    font-size: var(--text-base);
+    line-height: 1.25rem;
+  }
+
+  .cs-moscow__sub {
+    font-size: var(--text-xs);
+    line-height: 1rem;
+  }
+
+  .cs-moscow__group {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.75rem;
+    font-size: var(--text-sm);
+    line-height: 1.125rem;
+  }
+
+  .cs-moscow__group-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .cs-moscow__list {
+    flex-grow: 0;
+    padding: 0.625rem 0.75rem 0.875rem 1.75rem;
+    font-size: var(--text-xs);
+    line-height: 1.125rem;
+  }
+
+  .cs-moscow__list:last-child {
+    flex-grow: 1;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .cs-cards--problems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-cards--problems .cs-card,
+  .cs-cards--considerations .cs-card {
+    min-height: 0;
+  }
+
+  .cs-moscow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-moscow__list {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .cs-moscow__sub {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .cs-screens {
+    margin-top: 2.5rem;
+  }
+
+  .cs-screens__title {
+    margin-bottom: 1.25rem;
+  }
+
+  .cs-slider__button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Comparison table: each row becomes a card */
+  .cs-compare {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cs-compare__table,
+  .cs-compare__table tbody,
+  .cs-compare__table tr,
+  .cs-compare__table th,
+  .cs-compare__table td {
+    display: block;
+    width: auto;
+    height: auto;
+  }
+
+  .cs-compare__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cs-compare__table tbody tr {
+    height: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .cs-compare__table tbody tr + tr {
+    margin-top: 0.75rem;
+  }
+
+  .cs-compare__table tr > :first-child,
+  .cs-compare__table tr > :nth-child(2),
+  .cs-compare__table tr > :nth-child(3) {
+    width: auto;
+    border-left: 0;
+  }
+
+  .cs-compare__table tbody th {
+    border-top: 0;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .cs-compare__table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+}
