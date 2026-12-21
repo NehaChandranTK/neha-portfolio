@@ -5,6 +5,8 @@
    2. Highlighting the list item for the part of the page in view: the
       Selected works list on the homepage and the section list on case studies.
    3. Moving the "View case study" button smoothly with the cursor over a card image.
+   4. Screen sliders on case studies (one screen at a time, with buttons,
+      swipe and arrow keys). Without JavaScript all screens show, stacked.
    ========================================================================== */
 
 (function () {
@@ -246,8 +248,99 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     4. Screen sliders
+     ------------------------------------------------------------------------ */
+
+  function initSliders() {
+    var sliders = document.querySelectorAll("[data-slider]");
+
+    Array.prototype.forEach.call(sliders, function (slider) {
+      var track = slider.querySelector("[data-slider-track]");
+      var slides = slider.querySelectorAll("[data-slider-slide]");
+      var prev = slider.querySelector("[data-slider-prev]");
+      var next = slider.querySelector("[data-slider-next]");
+      var current = slider.querySelector("[data-slider-current]");
+      var status = slider.querySelector("[data-slider-status]");
+      var title = document.getElementById(slider.getAttribute("aria-labelledby"));
+      if (!track || !slides.length || !prev || !next) return;
+
+      var total = slides.length;
+      var index = 0;
+
+      function pad(n) {
+        return (n < 10 ? "0" : "") + n;
+      }
+
+      function go(to, announce) {
+        index = Math.max(0, Math.min(total - 1, to));
+        track.style.transform = "translateX(" + (-100 * index) + "%)";
+
+        Array.prototype.forEach.call(slides, function (slide, i) {
+          var hidden = i !== index;
+          slide.setAttribute("aria-hidden", hidden ? "true" : "false");
+          // Let the browser fetch the next screen before it slides in
+          if (Math.abs(i - index) <= 1) {
+            var img = slide.querySelector("img");
+            if (img) img.loading = "eager";
+          }
+        });
+
+        prev.disabled = index === 0;
+        next.disabled = index === total - 1;
+        if (current) current.textContent = pad(index + 1);
+        if (announce && status) {
+          status.textContent = (title ? title.textContent + ", " : "") + "screen " + (index + 1) + " of " + total;
+        }
+      }
+
+      // Keep focus on a usable button when the one pressed becomes disabled
+      function move(step) {
+        go(index + step, true);
+        if (document.activeElement && document.activeElement.disabled) {
+          (step > 0 ? prev : next).focus();
+        }
+      }
+
+      prev.addEventListener("click", function () { move(-1); });
+      next.addEventListener("click", function () { move(1); });
+
+      slider.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          move(1);
+        }
+      });
+
+      // Horizontal swipe on touch screens; vertical drags still scroll the page
+      var startX = null;
+      var startY = null;
+
+      track.addEventListener("touchstart", function (event) {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      }, { passive: true });
+
+      track.addEventListener("touchend", function (event) {
+        if (startX === null) return;
+        var dx = event.changedTouches[0].clientX - startX;
+        var dy = event.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          go(index + (dx < 0 ? 1 : -1), true);
+        }
+      }, { passive: true });
+
+      go(0, false);
+    });
+  }
+
   initMobileMenu();
   initActiveLinks("[data-work-link]", "[data-work-card]");
   initActiveLinks("[data-section-link]", "[data-section]");
   initCardCursor();
+  initSliders();
 })();

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gab a Doc: Researching a more connected healthcare experience | Neha Chandran T K</title>
+  <meta name="description" content="Case study: UX research and product discovery for Gab a Doc, a proposed U.S. healthcare marketplace. Competitor analysis of Zocdoc, personas, journey maps, MoSCoW feature prioritization, user flows, information architecture and dashboard concepts for patients, physicians, clinic admins and super admins.">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/placeholder.css">
+  <link rel="stylesheet" href="../css/case-study.css">
 
   <script src="../js/main.js" defer></script>
 </head>
@@ -39,17 +40,561 @@
     <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
+    <main id="main">
     <div class="container">
-      <p class="eyebrow">Case study</p>
-      <h1 class="placeholder__title">Gab a Doc: Researching a more connected healthcare experience</h1>
-      <p class="placeholder__text">This case study is coming soon.</p>
-      <a class="text-link placeholder__back" href="../index.html#work-gab-a-doc">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to selected works</span>
-      </a>
+      <div class="cs-layout">
+        <!-- Left column: back link and the sticky list of sections -->
+        <div class="cs-aside">
+          <div class="cs-aside__inner">
+            <a class="text-link cs-back" href="../index.html#work">
+              <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="text-link__label">Back to work</span>
+            </a>
+            <nav class="cs-nav" aria-label="Case study sections">
+              <ol class="cs-nav__list">
+                <li><a class="cs-nav__link" href="#context" data-section-link aria-current="true"><span class="cs-nav__number">01</span><span class="cs-nav__name">Context</span></a></li>
+                <li><a class="cs-nav__link" href="#my-role" data-section-link><span class="cs-nav__number">02</span><span class="cs-nav__name">My role</span></a></li>
+                <li><a class="cs-nav__link" href="#challenge" data-section-link><span class="cs-nav__number">03</span><span class="cs-nav__name">The challenge</span></a></li>
+                <li><a class="cs-nav__link" href="#research-approach" data-section-link><span class="cs-nav__number">04</span><span class="cs-nav__name">Research approach</span></a></li>
+                <li><a class="cs-nav__link" href="#competitive-analysis" data-section-link><span class="cs-nav__number">05</span><span class="cs-nav__name">Competitive analysis</span></a></li>
+                <li><a class="cs-nav__link" href="#users" data-section-link><span class="cs-nav__number">06</span><span class="cs-nav__name">Understanding the users</span></a></li>
+                <li><a class="cs-nav__link" href="#journey-mapping" data-section-link><span class="cs-nav__number">07</span><span class="cs-nav__name">User journey mapping</span></a></li>
+                <li><a class="cs-nav__link" href="#feature-prioritization" data-section-link><span class="cs-nav__number">08</span><span class="cs-nav__name">Feature prioritization</span></a></li>
+                <li><a class="cs-nav__link" href="#user-flows" data-section-link><span class="cs-nav__number">09</span><span class="cs-nav__name">User flows</span></a></li>
+                <li><a class="cs-nav__link" href="#information-architecture" data-section-link><span class="cs-nav__number">10</span><span class="cs-nav__name">Information architecture</span></a></li>
+                <li><a class="cs-nav__link" href="#ui-concepts" data-section-link><span class="cs-nav__number">11</span><span class="cs-nav__name">UI concepts</span></a></li>
+                <li><a class="cs-nav__link" href="#outcome" data-section-link><span class="cs-nav__number">12</span><span class="cs-nav__name">Outcome</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right column: the case study -->
+        <article class="cs-main cs-main--gab" aria-labelledby="cs-title">
+          <header class="cs-intro">
+            <h1 class="cs-title" id="cs-title">Gab a Doc: Researching a more connected healthcare experience</h1>
+            <dl class="cs-meta cs-meta--compact cs-meta--centered">
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Role</dt>
+                <dd>UI/UX Designer</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Client</dt>
+                <dd>Gab a Doc</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Timeline</dt>
+                <dd>4 weeks</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Year</dt>
+                <dd>2025</dd>
+              </div>
+              <div class="cs-meta__item">
+                <dt class="eyebrow">Services</dt>
+                <dd>UX Research, Product Discovery</dd>
+              </div>
+            </dl>
+            <figure class="cs-figure cs-figure--hero">
+              <div class="cs-frame cs-frame--teal">
+                <img src="../assets/images/gab-a-doc/hero.png" srcset="../assets/images/gab-a-doc/hero-1320.webp 1320w, ../assets/images/gab-a-doc/hero.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Gab a Doc patient dashboard, “Hi Emily, Welcome Back!”. Cards show an upcoming video visit with Dr. Sarah Thompson with a reminder to complete pre-visit forms, a billing overview with $150.00 due, unread messages, the patient’s care team with Book appointment links, a dental cleaning reminder, family members, waitlist status and insurance details" fetchpriority="high">
+              </div>
+            </figure>
+          </header>
+
+          <section class="cs-section" id="context" aria-labelledby="context-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="context-title">Context</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>Gab a Doc is a proposed U.S.-based healthcare marketplace that aims to connect patients with licensed physicians for virtual and in-person consultations.</p>
+              <p>This UX research and product discovery project focused on understanding the platform's requirements, analyzing the existing healthcare marketplace experience, identifying opportunities beyond conventional appointment-booking platforms, and defining workflows for different user groups.</p>
+              <p>Using Zocdoc as the client's primary competitor reference, the research explored how Gab a Doc could bring together appointment booking, physician verification, healthcare administration, and clinical workflows within one platform.</p>
+              <p>The work helped organize a complex product vision into defined user needs, feature priorities, user journeys, and initial dashboard concepts.</p>
+            </div>
+          </section>
+
+          <section class="cs-section" id="my-role" aria-labelledby="my-role-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="my-role-title">My role</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>I worked as a UX Researcher and UI/UX Designer, translating the client’s vision and product requirements into a structured user experience direction.</p>
+              <p>My contributions included:</p>
+            </div>
+            <ol class="cs-points">
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">01</span><p>Analyzing Zocdoc as the primary competitor, using the client’s walkthrough and reference material to understand its core features and identify opportunities for differentiation.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">02</span><p>Organizing user needs, product requirements, and feature expectations across patient and physician experiences.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">03</span><p>Developing user personas and journey maps to explore user goals, pain points, and interactions throughout the healthcare journey.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">04</span><p>Structuring and prioritizing features to distinguish MVP requirements from future enhancements.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">05</span><p>Mapping key user flows and organizing dashboard information architecture.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">06</span><p>Creating UI concepts for physician dashboards and related product experiences.</p></li>
+              <li class="cs-point"><span class="cs-point__number" aria-hidden="true">07</span><p>Collaborating with the client through discussions and presentations to clarify requirements and align the proposed direction with the product vision.</p></li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="challenge" aria-labelledby="challenge-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="challenge-title">The challenge</h2>
+            <div class="cs-text cs-text--spaced">
+              <p><strong>A familiar booking experience, with a better physician workflow</strong></p>
+              <p>The client envisioned Gab a Doc as a healthcare marketplace similar to the familiar discovery and booking model of platforms such as DoorDash and Uber, adapted for patients and U.S. physicians.</p>
+              <p>The patient experience needed to make finding and booking the right physician straightforward. Patients should be able to search by specialty, location, insurance, and availability, review physician profiles, schedule appointments, and manage their care through a dedicated dashboard.</p>
+              <p>However, the client identified a larger opportunity on the physician side.</p>
+              <p>During the discovery walkthrough, the client described how physicians may need to switch between separate systems for video consultations, electronic health records, prescriptions, and billing. This fragmented workflow informed the vision for a more connected clinical experience within Gab a Doc.</p>
+              <p>The challenge was therefore not simply to recreate an appointment-booking platform. It was to understand how a familiar patient-facing marketplace could support the more complex operational needs of physicians.</p>
+            </div>
+            <h3 class="cs-label cs-problems-title">Key problem areas</h3>
+            <ul class="cs-cards cs-cards--problems">
+              <li class="cs-card cs-card--mint">
+                <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM8 13V15H6V13H8ZM13 13V15H11V13H13ZM18 13V15H16V13H18ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z"/></svg>
+                <h4 class="cs-card__title">Patient discovery and booking</h4>
+                <p class="cs-card__text">Patients need a clear way to find suitable physicians, understand their credentials and accepted insurance, compare availability, and book appointments with confidence.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 21.5C4.067 21.5 2.5 19.933 2.5 18C2.5 16.067 4.067 14.5 6 14.5C7.5852 14.5 8.92427 15.5539 9.35481 16.9992L15 16.9994V15L17 14.9994V9.24339L14.757 6.99938H9V9.00003H3V3.00003H9V4.99939H14.757L18 1.75739L22.2426 6.00003L19 9.24139V14.9994L21 15V21H15V18.9994L9.35499 19.0003C8.92464 20.4459 7.58543 21.5 6 21.5ZM6 16.5C5.17157 16.5 4.5 17.1716 4.5 18C4.5 18.8285 5.17157 19.5 6 19.5C6.82843 19.5 7.5 18.8285 7.5 18C7.5 17.1716 6.82843 16.5 6 16.5ZM19 17H17V19H19V17ZM18 4.58581L16.5858 6.00003L18 7.41424L19.4142 6.00003L18 4.58581ZM7 5.00003H5V7.00003H7V5.00003Z"/></svg>
+                <h4 class="cs-card__title">Fragmented physician workflows</h4>
+                <p class="cs-card__text">Physicians need to manage appointments, consult patients, document visits, prescribe medications, and handle billing. The client wanted to reduce the need to switch between disconnected systems.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 14V16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18 21.5L15.0611 23.0451L15.6224 19.7725L13.2447 17.4549L16.5305 16.9775L18 14L19.4695 16.9775L22.7553 17.4549L20.3776 19.7725L20.9389 23.0451L18 21.5Z"/></svg>
+                <h4 class="cs-card__title">Physician verification and trust</h4>
+                <p class="cs-card__text">The client highlighted the importance of verifying medical credentials, identity, licenses, and background information before activating physician profiles, with ongoing monitoring for expiring licenses.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <svg class="cs-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 12.5C5 12.8134 5.46101 13.3584 6.53047 13.8931C7.91405 14.5849 9.87677 15 12 15C14.1232 15 16.0859 14.5849 17.4695 13.8931C18.539 13.3584 19 12.8134 19 12.5V10.3287C17.35 11.3482 14.8273 12 12 12C9.17273 12 6.64996 11.3482 5 10.3287V12.5ZM19 15.3287C17.35 16.3482 14.8273 17 12 17C9.17273 17 6.64996 16.3482 5 15.3287V17.5C5 17.8134 5.46101 18.3584 6.53047 18.8931C7.91405 19.5849 9.87677 20 12 20C14.1232 20 16.0859 19.5849 17.4695 18.8931C18.539 18.3584 19 17.8134 19 17.5V15.3287ZM3 17.5V7.5C3 5.01472 7.02944 3 12 3C16.9706 3 21 5.01472 21 7.5V17.5C21 19.9853 16.9706 22 12 22C7.02944 22 3 19.9853 3 17.5ZM12 10C14.1232 10 16.0859 9.58492 17.4695 8.89313C18.539 8.3584 19 7.81342 19 7.5C19 7.18658 18.539 6.6416 17.4695 6.10687C16.0859 5.41508 14.1232 5 12 5C9.87677 5 7.91405 5.41508 6.53047 6.10687C5.46101 6.6416 5 7.18658 5 7.5C5 7.81342 5.46101 8.3584 6.53047 8.89313C7.91405 9.58492 9.87677 10 12 10Z"/></svg>
+                <h4 class="cs-card__title">Complex product requirements</h4>
+                <p class="cs-card__text">The proposed platform included multiple user roles, clinical integrations, security requirements, subscription tiers, and payment models. These needed to be organized into a coherent product structure and a realistic release plan.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="research-approach" aria-labelledby="research-approach-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="research-approach-title">Research approach</h2>
+            <p class="cs-text">We began by conducting thorough user research to understand the target audience, their behaviors, preferences, and pain points. This research involved surveys, interviews, and market analysis, enabling us to gather valuable insights into the customers’ needs and desires.</p>
+            <ol class="cs-traits cs-traits--mint">
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">01</p>
+                <h3 class="cs-trait__title">Client discovery</h3>
+                <p class="cs-trait__text">Reviewed the client’s explanation of the business model, intended audience, patient journey, physician workflows, and longer-term product vision.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">02</p>
+                <h3 class="cs-trait__title">Competitor analysis</h3>
+                <p class="cs-trait__text">Examined Zocdoc as the primary reference for physician search, profiles, appointment booking, calendar functionality, and telehealth. Used the client’s stated limitations and desired enhancements to identify areas where Gab a Doc could differentiate itself.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">03</p>
+                <h3 class="cs-trait__title">User and journey analysis</h3>
+                <p class="cs-trait__text">Developed personas and journey maps to structure the needs, goals, pain points, and interactions of the relevant user groups.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">04</p>
+                <h3 class="cs-trait__title">Requirements synthesis</h3>
+                <p class="cs-trait__text">Organized requirements across the patient portal, physician portal, clinic administrator portal, super administrator portal, and shared platform capabilities.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">05</p>
+                <h3 class="cs-trait__title">Feature prioritization</h3>
+                <p class="cs-trait__text">Grouped requirements by importance to help distinguish the proposed MVP from enhancements intended for later releases.</p>
+              </li>
+              <li class="cs-trait">
+                <p class="cs-trait__number" aria-hidden="true">06</p>
+                <h3 class="cs-trait__title">Information architecture and UI exploration</h3>
+                <p class="cs-trait__text">Used the requirements to structure dashboard sections and explore interfaces that could support the most important workflows.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="competitive-analysis" aria-labelledby="competitive-analysis-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="competitive-analysis-title">Competitive analysis</h2>
+            <p class="cs-text">Understanding the reference platform and identifying opportunities for Gab a Doc.</p>
+            <div class="cs-compare">
+              <table class="cs-compare__table">
+                <caption class="visually-hidden">Zocdoc’s reference experience compared with opportunities for Gab a Doc, by experience area</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Experience area</th>
+                    <th scope="col">
+                      <span class="cs-compare__brand">
+                        <img class="cs-compare__logo" src="../assets/images/gab-a-doc/zocdoc-mark.png" width="111" height="111" alt="" loading="lazy" decoding="async">
+                        <span><span class="cs-compare__name">Zocdoc</span><span class="cs-compare__sub">Reference experience</span></span>
+                      </span>
+                    </th>
+                    <th scope="col"><span class="cs-compare__name">Gab a Doc</span><span class="cs-compare__sub">Opportunity for improvement</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <th scope="row">Patient discovery</th>
+                  <td data-label="Zocdoc">Search, filters, physician profiles, ratings, and availability</td>
+                  <td data-label="Gab a Doc">Provide a familiar, clear discovery and booking experience</td>
+                </tr>
+                <tr>
+                  <th scope="row">Appointment scheduling</th>
+                  <td data-label="Zocdoc">Appointment selection and calendar integration</td>
+                  <td data-label="Gab a Doc">Connect appointment management with physician availability and patient communication</td>
+                </tr>
+                <tr>
+                  <th scope="row">Physician verification</th>
+                  <td data-label="Zocdoc">Registration and administrative credential review, as described by the client</td>
+                  <td data-label="Gab a Doc">Explore automated credential checks, identity verification, and license-expiry alerts</td>
+                </tr>
+                <tr>
+                  <th scope="row">Clinical documentation</th>
+                  <td data-label="Zocdoc">Client identified limited integration with clinical documentation workflows</td>
+                  <td data-label="Gab a Doc">Support AI-assisted SOAP note drafting with physician review</td>
+                </tr>
+                <tr>
+                  <th scope="row">E-prescribing</th>
+                  <td data-label="Zocdoc">Client identified a gap in the desired e-prescribing integration</td>
+                  <td data-label="Gab a Doc">Explore integration with services such as DrFirst</td>
+                </tr>
+                <tr>
+                  <th scope="row">EHR connectivity</th>
+                  <td data-label="Zocdoc">Client identified a lack of the desired medical-record integrations</td>
+                  <td data-label="Gab a Doc">Connect with systems such as Epic and AdvancedMD, subject to feasibility</td>
+                </tr>
+                <tr>
+                  <th scope="row">Billing and charge capture</th>
+                  <td data-label="Zocdoc">Client identified fragmented billing workflows</td>
+                  <td data-label="Gab a Doc">Explore ICD-10/CPT charge capture and billing-system integrations</td>
+                </tr>
+                <tr>
+                  <th scope="row">Insurance information</th>
+                  <td data-label="Zocdoc">Client highlighted manual entry as a source of potential errors</td>
+                  <td data-label="Gab a Doc">Investigate NPI-based insurance data retrieval and verification</td>
+                </tr>
+                <tr>
+                  <th scope="row">Clinical information</th>
+                  <td data-label="Zocdoc">Client wanted relevant allergies, medications, and patient history available during visits</td>
+                  <td data-label="Gab a Doc">Surface relevant information from connected records or patient-provided documents</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="cs-section" id="users" aria-labelledby="users-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="users-title">Understanding the users</h2>
+            <p class="cs-text">The requirements revealed four primary user groups. Each group interacts with the same healthcare marketplace but has different goals, responsibilities, and expectations.</p>
+            <ul class="cs-personas cs-personas--gab">
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/gab-a-doc/persona-chelsea.png" srcset="../assets/images/gab-a-doc/persona-chelsea.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Chelsea, 34</p>
+                <h3 class="cs-persona__title">The care-seeking patient</h3>
+                <p class="cs-persona__text">Chelsea wants to book medical appointments quickly, access reliable care, and receive timely updates from healthcare providers. She values a smooth booking experience and easy access to her medical records.</p>
+                <p class="cs-persona__needs">Needs easy booking and clear communication with providers</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Patient Portal for appointment booking and care management</p>
+              </li>
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/gab-a-doc/persona-sarah.png" srcset="../assets/images/gab-a-doc/persona-sarah.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Dr. Sarah Patel, 38</p>
+                <h3 class="cs-persona__title">The independent physician</h3>
+                <p class="cs-persona__text">Dr. Sarah runs a private therapy practice and wants to attract suitable clients while reducing administrative work. She needs an easier way to manage bookings, client intake, and communication.</p>
+                <p class="cs-persona__needs">Needs efficient practice management and better client matching</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Physician Portal for appointments and clinical workflows</p>
+              </li>
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/gab-a-doc/persona-travis.png" srcset="../assets/images/gab-a-doc/persona-travis.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Travis Gordon, 35</p>
+                <h3 class="cs-persona__title">The clinical administrator</h3>
+                <p class="cs-persona__text">Travis supports hospital IT systems and helps clinicians and staff resolve technical issues. He needs reliable, connected systems that simplify administrative tasks and reduce workflow disruptions.</p>
+                <p class="cs-persona__needs">Needs reliable systems and streamlined administrative workflows</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Clinic Administrator Portal for clinic operations</p>
+              </li>
+              <li class="cs-persona">
+                <img class="cs-persona__photo" src="../assets/images/gab-a-doc/persona-richard.png" srcset="../assets/images/gab-a-doc/persona-richard.webp 150w" sizes="50px" width="150" height="150" alt="" loading="lazy" decoding="async">
+                <p class="cs-persona__name eyebrow">Richard D., mid-50s</p>
+                <h3 class="cs-persona__title">The practice owner</h3>
+                <p class="cs-persona__text">Richard owns and manages a small medical practice. He wants to keep scheduling and patient records accurate, reduce manual administrative work, and ensure reliable software support.</p>
+                <p class="cs-persona__needs">Needs operational control and reliable platform management</p>
+                <p class="cs-persona__outcome"><span aria-hidden="true">→ </span>Gets the Super Admin Portal for platform-level management</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="journey-mapping" aria-labelledby="journey-mapping-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="journey-mapping-title">User journey mapping</h2>
+            <p class="cs-text">Journey maps helped organize the proposed workflows into stages, identify dependencies, and highlight points where users might need additional guidance or information. A successful healthcare platform must support the connections between tasks, not just make individual screens easier to use. For example, appointment booking depends on physician availability, state licensure, patient location, insurance information, and intake requirements. These dependencies influence how the experience should be organized.</p>
+            <figure class="cs-figure cs-figure--journey">
+              <img class="cs-panel cs-panel--bordered" src="../assets/images/gab-a-doc/journey-chelsea.png" srcset="../assets/images/gab-a-doc/journey-chelsea-1320.webp 1320w, ../assets/images/gab-a-doc/journey-chelsea.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="933" alt="User journey map: Chelsea’s daughter books a Televisit for a sudden skin flare. Fifteen stages run from identifying the need, app access and symptom matching through filters, insurance checks, booking, payment and the telehealth session to the AI-generated summary and post-visit review. Rows show the story, actions, touchpoints, thoughts, an emotion curve and the features used at each stage" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cs-figure cs-figure--journey">
+              <img class="cs-panel cs-panel--bordered" src="../assets/images/gab-a-doc/journey-dr-patel.png" srcset="../assets/images/gab-a-doc/journey-dr-patel-1320.webp 1320w, ../assets/images/gab-a-doc/journey-dr-patel.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1770" alt="User journey map: Dr. Patel’s journey to finding the right clients. Nine stages from onboarding and verification, profile customization, defining services and intake forms and setting up a schedule, to receiving a qualified booking, conducting the visit, documentation and billing, insurance optimization and post-visit reviews. Rows show the story, actions, touchpoints, thoughts, an emotion curve that rises towards satisfaction, and the features used" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="feature-prioritization" aria-labelledby="feature-prioritization-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="feature-prioritization-title">Feature prioritization using MoSCoW</h2>
+            <p class="cs-text">The feature list included both essential booking capabilities and more advanced clinical integrations. Treating every requirement as equally urgent would make the MVP difficult to scope and validate. I used the MoSCoW framework as a way to organize the proposed release priorities:</p>
+            <div class="cs-moscow">
+              <section class="cs-moscow__col cs-moscow__col--must" aria-labelledby="moscow-must">
+                <div class="cs-moscow__head">
+                  <span class="cs-moscow__icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26ZM12.0006 15.968L16.2473 18.3451L15.2988 13.5717L18.8719 10.2674L14.039 9.69434L12.0006 5.27502L9.96214 9.69434L5.12921 10.2674L8.70231 13.5717L7.75383 18.3451L12.0006 15.968Z"/></svg></span>
+                  <div>
+                    <h3 class="cs-moscow__title" id="moscow-must">Must have</h3>
+                    <p class="cs-moscow__sub">Core MVP experience</p>
+                  </div>
+                </div>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>Patient portal</h4>
+                <ul class="cs-moscow__list"><li>Registration, email verification, and secure authentication.</li><li>Patient profile management.</li><li>Physician search, filters, profiles, and availability.</li><li>Appointment booking and intake information.</li><li>Payment and appointment confirmation flows.</li><li>Patient dashboard with upcoming and past appointments.</li><li>Secure video consultation and essential messaging.</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3V5H6V9C6 11.2091 7.79086 13 10 13C12.2091 13 14 11.2091 14 9V5H12V3H15C15.5523 3 16 3.44772 16 4V9C16 11.9727 13.8381 14.4405 11.0008 14.9169L11 16.5C11 18.433 12.567 20 14.5 20C15.9973 20 17.275 19.0598 17.7749 17.7375C16.7283 17.27 16 16.2201 16 15C16 13.3431 17.3431 12 19 12C20.6569 12 22 13.3431 22 15C22 16.3711 21.0802 17.5274 19.824 17.8854C19.2102 20.252 17.0592 22 14.5 22C11.4624 22 9 19.5376 9 16.5L9.00019 14.9171C6.16238 14.4411 4 11.9731 4 9V4C4 3.44772 4.44772 3 5 3H8ZM19 14C18.4477 14 18 14.4477 18 15C18 15.5523 18.4477 16 19 16C19.5523 16 20 15.5523 20 15C20 14.4477 19.5523 14 19 14Z"/></svg>Physician portal</h4>
+                <ul class="cs-moscow__list"><li>Physician registration and credential submission.</li><li>Profile, services, pricing, and licensed-state configuration.</li><li>Calendar management and appointment handling.</li><li>Daily schedule and appointment dashboard.</li><li>Secure video consultation and essential patient information.</li><li>Core subscription and booking-fee management</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z"/></svg>Admin portals</h4>
+                <ul class="cs-moscow__list"><li>Provider verification and approval workflows.</li><li>Support ticket and dispute management.</li><li>Provider and clinic management.</li><li>Billing and subscription administration.</li><li>Role-based permissions and audit trails</li></ul>
+              </section>
+              <section class="cs-moscow__col cs-moscow__col--should" aria-labelledby="moscow-should">
+                <div class="cs-moscow__head">
+                  <span class="cs-moscow__icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12C14 13.1046 13.1046 14 12 14Z"/></svg></span>
+                  <div>
+                    <h3 class="cs-moscow__title" id="moscow-should">Should have</h3>
+                    <p class="cs-moscow__sub">Workflow improvements</p>
+                  </div>
+                </div>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>Patient portal</h4>
+                <ul class="cs-moscow__list"><li>Insurance-card upload and assisted data entry.</li><li>Notification preferences and additional profile conveniences.</li><li>More advanced search and sorting.</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3V5H6V9C6 11.2091 7.79086 13 10 13C12.2091 13 14 11.2091 14 9V5H12V3H15C15.5523 3 16 3.44772 16 4V9C16 11.9727 13.8381 14.4405 11.0008 14.9169L11 16.5C11 18.433 12.567 20 14.5 20C15.9973 20 17.275 19.0598 17.7749 17.7375C16.7283 17.27 16 16.2201 16 15C16 13.3431 17.3431 12 19 12C20.6569 12 22 13.3431 22 15C22 16.3711 21.0802 17.5274 19.824 17.8854C19.2102 20.252 17.0592 22 14.5 22C11.4624 22 9 19.5376 9 16.5L9.00019 14.9171C6.16238 14.4411 4 11.9731 4 9V4C4 3.44772 4.44772 3 5 3H8ZM19 14C18.4477 14 18 14.4477 18 15C18 15.5523 18.4477 16 19 16C19.5523 16 20 15.5523 20 15C20 14.4477 19.5523 14 19 14Z"/></svg>Physician portal</h4>
+                <ul class="cs-moscow__list"><li>Automated credential and background checks.</li><li>NPI-based insurance data retrieval.</li><li>AI-assisted dictation and documentation.</li><li>EHR and e-prescribing integrations.</li><li>Charge capture and advanced clinical workflow capabilities</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z"/></svg>Admin portals</h4>
+                <ul class="cs-moscow__list"><li>More advanced analytics and report exports.</li><li>Expanded verification automation and fraud monitoring</li></ul>
+              </section>
+              <section class="cs-moscow__col cs-moscow__col--could" aria-labelledby="moscow-could">
+                <div class="cs-moscow__head">
+                  <span class="cs-moscow__icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 19C12.8284 19 13.5 19.6716 13.5 20.5C13.5 21.3284 12.8284 22 12 22C11.1716 22 10.5 21.3284 10.5 20.5C10.5 19.6716 11.1716 19 12 19ZM12 2C15.3137 2 18 4.68629 18 8C18 10.1646 17.2474 11.2907 15.3259 12.9231C13.3986 14.5604 13 15.2969 13 17H11C11 14.526 11.787 13.3052 14.031 11.3989C15.5479 10.1102 16 9.43374 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8V9H6V8C6 4.68629 8.68629 2 12 2Z"/></svg></span>
+                  <div>
+                    <h3 class="cs-moscow__title" id="moscow-could">Could have</h3>
+                    <p class="cs-moscow__sub">Future enhancements</p>
+                  </div>
+                </div>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>Patient portal</h4>
+                <ul class="cs-moscow__list"><li>Medical document repository enhancements.</li><li>Doctor wishlists, waitlists, and referral or rewards features.</li><li>Premium health summaries and connected health-device features</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3V5H6V9C6 11.2091 7.79086 13 10 13C12.2091 13 14 11.2091 14 9V5H12V3H15C15.5523 3 16 3.44772 16 4V9C16 11.9727 13.8381 14.4405 11.0008 14.9169L11 16.5C11 18.433 12.567 20 14.5 20C15.9973 20 17.275 19.0598 17.7749 17.7375C16.7283 17.27 16 16.2201 16 15C16 13.3431 17.3431 12 19 12C20.6569 12 22 13.3431 22 15C22 16.3711 21.0802 17.5274 19.824 17.8854C19.2102 20.252 17.0592 22 14.5 22C11.4624 22 9 19.5376 9 16.5L9.00019 14.9171C6.16238 14.4411 4 11.9731 4 9V4C4 3.44772 4.44772 3 5 3H8ZM19 14C18.4477 14 18 14.4477 18 15C18 15.5523 18.4477 16 19 16C19.5523 16 20 15.5523 20 15C20 14.4477 19.5523 14 19 14Z"/></svg>Physician portal</h4>
+                <ul class="cs-moscow__list"><li>More advanced clinical workspace consolidation.</li><li>Remote patient monitoring and additional premium capabilities.</li><li>Sponsored profile management and visibility enhancements</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z"/></svg>Admin portals</h4>
+                <ul class="cs-moscow__list"><li>Enhanced sponsorship analytics and additional operational reporting.</li></ul>
+              </section>
+              <section class="cs-moscow__col cs-moscow__col--wont" aria-labelledby="moscow-wont">
+                <div class="cs-moscow__head">
+                  <span class="cs-moscow__icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM8.52313 7.10891L16.8911 15.4769C16.6997 15.7454 16.4836 16.0017 16.2426 16.2426C16.0017 16.4836 15.7454 16.6997 15.4769 16.8911L7.10891 8.52313C7.30029 8.25459 7.51644 7.99828 7.75736 7.75736C7.99828 7.51644 8.25459 7.30029 8.52313 7.10891Z"/></svg></span>
+                  <div>
+                    <h3 class="cs-moscow__title" id="moscow-wont">Won’t have</h3>
+                    <p class="cs-moscow__sub">Out of scope (for now)</p>
+                  </div>
+                </div>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>Patient portal</h4>
+                <ul class="cs-moscow__list"><li>Additional premium patient capabilities outside the agreed initial release</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3V5H6V9C6 11.2091 7.79086 13 10 13C12.2091 13 14 11.2091 14 9V5H12V3H15C15.5523 3 16 3.44772 16 4V9C16 11.9727 13.8381 14.4405 11.0008 14.9169L11 16.5C11 18.433 12.567 20 14.5 20C15.9973 20 17.275 19.0598 17.7749 17.7375C16.7283 17.27 16 16.2201 16 15C16 13.3431 17.3431 12 19 12C20.6569 12 22 13.3431 22 15C22 16.3711 21.0802 17.5274 19.824 17.8854C19.2102 20.252 17.0592 22 14.5 22C11.4624 22 9 19.5376 9 16.5L9.00019 14.9171C6.16238 14.4411 4 11.9731 4 9V4C4 3.44772 4.44772 3 5 3H8ZM19 14C18.4477 14 18 14.4477 18 15C18 15.5523 18.4477 16 19 16C19.5523 16 20 15.5523 20 15C20 14.4477 19.5523 14 19 14Z"/></svg>Physician portal</h4>
+                <ul class="cs-moscow__list"><li>Advanced integrations not selected for the initial release</li></ul>
+                <h4 class="cs-moscow__group"><svg class="cs-moscow__group-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z"/></svg>Admin portals</h4>
+                <ul class="cs-moscow__list"><li>Additional administrative enhancements beyond the agreed release scope</li></ul>
+              </section>
+            </div>
+          </section>
+
+          <section class="cs-section" id="user-flows" aria-labelledby="user-flows-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="user-flows-title">User flows</h2>
+            <p class="cs-text">The proposed user flows translate the requirements into sequences of decisions and actions. They also help reveal where authentication, verification, payment, or administrative approval is needed.</p>
+            <figure class="cs-figure cs-figure--flow">
+              <img src="../assets/images/gab-a-doc/user-flows.png" srcset="../assets/images/gab-a-doc/user-flows-1320.webp 1320w, ../assets/images/gab-a-doc/user-flows.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1602" alt="User flows in four lanes. Patient: onboarding, profile setup, doctor search, view doctor profile, book first visit, payment, video visit, follow-up visit and patient dashboard. Physician: registration, verification, profile setup, calendar settings, booking management, video visit, then ERx integration with DrFirst, EHR integration with Epic and AdvancedMD and AI-generated SOAP notes, physician dashboard and subscription tier. Clinic admin: manage staff, manage appointments, clinic settings, view reports and handle support. Super admin: verification oversight, compliance, security, analytics dashboard and support tools. Arrows link a patient booking request to booking management, booking management to the clinic’s manage appointments, clinic reports to the super admin analytics dashboard, and a visit summary back to the patient dashboard" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="information-architecture" aria-labelledby="information-architecture-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="information-architecture-title">Information architecture</h2>
+            <p class="cs-text">The proposed platform architecture separates user-facing navigation according to role and responsibility.</p>
+            <figure class="cs-figure cs-figure--ia">
+              <img src="../assets/images/gab-a-doc/information-architecture.png" srcset="../assets/images/gab-a-doc/information-architecture-1318.webp 1318w, ../assets/images/gab-a-doc/information-architecture.png 2636w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2636" height="1764" alt="Information architecture tree. Gab a Doc platform branches into four portals. Patient portal: dashboard, find a doctor, appointments, calendar, inbox, billing and my profile. Physician portal: dashboard, calendar, patients, appointments, inbox, my profile and performance. Clinic admin portal: dashboard, providers, calendar, analytics, billing and subscriptions, questionnaires and clinic settings. Super admin portal: dashboard, providers, clinics, verifications, support center, analytics, billing and monetization and platform settings" loading="lazy" decoding="async">
+            </figure>
+          </section>
+
+          <section class="cs-section" id="ui-concepts" aria-labelledby="ui-concepts-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="ui-concepts-title">UI concepts and design direction</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>The dashboard concepts explore how the proposed information architecture could be expressed visually. The physician dashboard concepts focus on making schedules, appointments, patient information, and operational metrics easy to scan. Dedicated calendar and management views support deeper tasks without overcrowding the main overview.</p>
+              <p>Key design considerations:</p>
+            </div>
+            <h3 class="visually-hidden">Key design considerations</h3>
+            <ol class="cs-cards cs-cards--considerations">
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">01</p>
+                <h4 class="cs-card__title">Hierarchy and scanability</h4>
+                <p class="cs-card__text">Surface the most important actions and information first, using clear section headings, structured cards, and consistent status indicators.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">02</p>
+                <h4 class="cs-card__title">Role-specific navigation</h4>
+                <p class="cs-card__text">Keep patient, physician, clinic, and platform administration tasks distinct so users can understand where to go to complete a task.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">03</p>
+                <h4 class="cs-card__title">Workflow continuity</h4>
+                <p class="cs-card__text">Organize the physician experience around appointments and clinical work, with integrations considered as part of the broader workflow rather than isolated features.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">04</p>
+                <h4 class="cs-card__title">Progressive complexity</h4>
+                <p class="cs-card__text">Introduce advanced tools such as AI documentation, EHR connectivity, and analytics according to the selected product scope and user permissions.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">05</p>
+                <h4 class="cs-card__title">Trust and clarity</h4>
+                <p class="cs-card__text">Make verification status, appointment details, payment expectations, and clinical documentation states understandable.</p>
+              </li>
+              <li class="cs-card cs-card--mint">
+                <p class="cs-card__number" aria-hidden="true">06</p>
+                <h4 class="cs-card__title">Accessibility</h4>
+                <p class="cs-card__text">Consider readable typography, sufficient contrast, clear labels, keyboard access, and meaningful interaction states. Formal accessibility compliance should be claimed only after the relevant checks have been completed.</p>
+              </li>
+            </ol>
+
+            <div class="cs-subsection cs-screens">
+              <h3 class="cs-subheading cs-screens__title" id="patient-screens-title">Patient screens</h3>
+              <div class="cs-slider" role="region" aria-roledescription="carousel" aria-labelledby="patient-screens-title" data-slider>
+                <div class="cs-frame cs-frame--teal cs-slider__viewport">
+                  <ul class="cs-slider__track" data-slider-track>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="1 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/patient-1.png" srcset="../assets/images/gab-a-doc/patient-1-1320.webp 1320w, ../assets/images/gab-a-doc/patient-1.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="My Appointments, patient view. Upcoming, Past and Cancelled tabs list three video consultations with Dr. Eleanor Marks, Dr. Sarah Thompson and Dr. Michel Chen, each with date, time and Join call, Reschedule and Cancel buttons. Below, a Next appointment reminder with a checklist of confirmed details" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="2 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/patient-2.png" srcset="../assets/images/gab-a-doc/patient-2-1320.webp 1320w, ../assets/images/gab-a-doc/patient-2.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="My Profile, patient view. Emily Cooper’s photo and member details above Personal information, Family members and Settings tabs, with an editable personal information form and an insurance card with policy details" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="3 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/patient-3.png" srcset="../assets/images/gab-a-doc/patient-3-1320.webp 1320w, ../assets/images/gab-a-doc/patient-3.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Medical Documents, patient view. A drag and drop upload area, document search and filters, and a grid of uploaded files such as blood test results, an X-ray scan, a prescription, MRI results and a vaccination record, each with view, download and delete actions" loading="lazy" decoding="async">
+                    </li>
+                  </ul>
+                </div>
+                <div class="cs-slider__controls">
+                  <p class="cs-slider__counter" aria-hidden="true"><span class="cs-slider__current" data-slider-current>01</span> / 03</p>
+                  <p class="visually-hidden" aria-live="polite" data-slider-status></p>
+                  <div class="cs-slider__buttons">
+                    <button class="cs-slider__button" type="button" aria-label="Previous screen" data-slider-prev>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="cs-slider__button" type="button" aria-label="Next screen" data-slider-next>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-subsection cs-screens">
+              <h3 class="cs-subheading cs-screens__title" id="physician-screens-title">Physician screens</h3>
+              <div class="cs-slider" role="region" aria-roledescription="carousel" aria-labelledby="physician-screens-title" data-slider>
+                <div class="cs-frame cs-frame--teal cs-slider__viewport">
+                  <ul class="cs-slider__track" data-slider-track>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="1 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/physician-1.png" srcset="../assets/images/gab-a-doc/physician-1-1320.webp 1320w, ../assets/images/gab-a-doc/physician-1.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1548" alt="Physician dashboard, “Welcome, Dr. Williams”. Four stat cards for appointments today, pending requests, unread messages and today’s earnings, then today’s schedule, appointment requests with match scores and status tags, and patient visits and patient satisfaction charts" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="2 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/physician-2.png" srcset="../assets/images/gab-a-doc/physician-2-1320.webp 1320w, ../assets/images/gab-a-doc/physician-2.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1548" alt="Physician calendar in week view, July 21 to 25, with colour-coded appointment blocks per day, a break time block, and an appointment detail popover for Sarah Johnson with a Join call button" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="3 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/physician-3.png" srcset="../assets/images/gab-a-doc/physician-3-1320.webp 1320w, ../assets/images/gab-a-doc/physician-3.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1548" alt="My Patients, physician view. A searchable, filterable table of patients with patient ID, age, last visit, next appointment, status tag and condition, with pagination" loading="lazy" decoding="async">
+                    </li>
+                  </ul>
+                </div>
+                <div class="cs-slider__controls">
+                  <p class="cs-slider__counter" aria-hidden="true"><span class="cs-slider__current" data-slider-current>01</span> / 03</p>
+                  <p class="visually-hidden" aria-live="polite" data-slider-status></p>
+                  <div class="cs-slider__buttons">
+                    <button class="cs-slider__button" type="button" aria-label="Previous screen" data-slider-prev>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="cs-slider__button" type="button" aria-label="Next screen" data-slider-next>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-subsection cs-screens">
+              <h3 class="cs-subheading cs-screens__title" id="clinic-admin-screens-title">Clinic admin screens</h3>
+              <div class="cs-slider" role="region" aria-roledescription="carousel" aria-labelledby="clinic-admin-screens-title" data-slider>
+                <div class="cs-frame cs-frame--teal cs-slider__viewport">
+                  <ul class="cs-slider__track" data-slider-track>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="1 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/clinic-admin-1.png" srcset="../assets/images/gab-a-doc/clinic-admin-1-1320.webp 1320w, ../assets/images/gab-a-doc/clinic-admin-1.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Clinic Dashboard for MedCare Clinic. Stat cards for total bookings, clinic revenue, active doctors and average ratings, a pending appointments list with Confirm and Deny buttons, and provider management with Active, Inactive and Credential alert statuses" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="2 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/clinic-admin-2.png" srcset="../assets/images/gab-a-doc/clinic-admin-2-1320.webp 1320w, ../assets/images/gab-a-doc/clinic-admin-2.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Questionnaires, clinic admin view. Intake form cards such as general medical history, cardiac assessment and pediatric initial visit with Preview and Edit buttons, a quick status panel, recent activity and a row of template library forms" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="3 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/clinic-admin-3.png" srcset="../assets/images/gab-a-doc/clinic-admin-3-1320.webp 1320w, ../assets/images/gab-a-doc/clinic-admin-3.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Working Hours under clinic settings. Clinic hours for each weekday with open and close times, break times, special hours and holidays with dates, and a 24-hour format toggle" loading="lazy" decoding="async">
+                    </li>
+                  </ul>
+                </div>
+                <div class="cs-slider__controls">
+                  <p class="cs-slider__counter" aria-hidden="true"><span class="cs-slider__current" data-slider-current>01</span> / 03</p>
+                  <p class="visually-hidden" aria-live="polite" data-slider-status></p>
+                  <div class="cs-slider__buttons">
+                    <button class="cs-slider__button" type="button" aria-label="Previous screen" data-slider-prev>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="cs-slider__button" type="button" aria-label="Next screen" data-slider-next>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-subsection cs-screens">
+              <h3 class="cs-subheading cs-screens__title" id="super-admin-screens-title">Super admin screens</h3>
+              <div class="cs-slider" role="region" aria-roledescription="carousel" aria-labelledby="super-admin-screens-title" data-slider>
+                <div class="cs-frame cs-frame--teal cs-slider__viewport">
+                  <ul class="cs-slider__track" data-slider-track>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="1 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/super-admin-1.png" srcset="../assets/images/gab-a-doc/super-admin-1-1320.webp 1320w, ../assets/images/gab-a-doc/super-admin-1.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Calendar Management, super admin view. Day, week and month toggles with clinic and specialty filters, totals for appointments, ongoing consultations, completed and cancelled, and a grid of provider cards with upcoming, completed and cancelled counts and a View schedule button" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="2 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/super-admin-2.png" srcset="../assets/images/gab-a-doc/super-admin-2-1320.webp 1320w, ../assets/images/gab-a-doc/super-admin-2.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Platform Analytics, super admin view. Stat cards for active doctors, active patients, new bookings, new patient fee revenue and subscription revenue, a platform growth line chart and a visit type distribution donut chart" loading="lazy" decoding="async">
+                    </li>
+                    <li class="cs-slider__slide" role="group" aria-roledescription="screen" aria-label="3 of 3" data-slider-slide>
+                      <img src="../assets/images/gab-a-doc/super-admin-3.png" srcset="../assets/images/gab-a-doc/super-admin-3-1320.webp 1320w, ../assets/images/gab-a-doc/super-admin-3.png 2640w" sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, 100vw" width="2640" height="1485" alt="Subscription Tiers, super admin view. A table of plans, Free, Basic, Pro and Premium, with monthly price, included features and subscriber counts, and edit and delete actions" loading="lazy" decoding="async">
+                    </li>
+                  </ul>
+                </div>
+                <div class="cs-slider__controls">
+                  <p class="cs-slider__counter" aria-hidden="true"><span class="cs-slider__current" data-slider-current>01</span> / 03</p>
+                  <p class="visually-hidden" aria-live="polite" data-slider-status></p>
+                  <div class="cs-slider__buttons">
+                    <button class="cs-slider__button" type="button" aria-label="Previous screen" data-slider-prev>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="cs-slider__button" type="button" aria-label="Next screen" data-slider-next>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs-section" id="outcome" aria-labelledby="outcome-title" tabindex="-1" data-section>
+            <h2 class="cs-heading" id="outcome-title">Outcome</h2>
+            <div class="cs-text cs-text--spaced">
+              <p>The discovery work organized the client’s vision into a structured set of user needs, competitor observations, product requirements, and dashboard concepts.</p>
+              <p>The resulting direction identifies two complementary priorities: a familiar, accessible booking experience for patients and a more connected operational experience for physicians.</p>
+              <p>The research also helped clarify the product's initial scope by identifying the core booking and telehealth experience, while highlighting more complex integrations that may require further exploration in future phases.</p>
+            </div>
+          </section>
+        </article>
+      </div>
     </div>
+
+    <!-- Next case study -->
+    <section class="cs-next" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cs-layout cs-layout--next">
+          <div class="cs-aside" aria-hidden="true"></div>
+          <div class="cs-next__card">
+            <div class="cs-next__body">
+              <p class="cs-next__label">Next up</p>
+              <h2 class="cs-next__title" id="next-title">
+                <a class="cs-next__link" href="jawhara.html">Jawhara: Jewellery e-commerce experience redesign</a>
+              </h2>
+              <p class="cs-next__desc cs-next__desc--wide">Enhancing online jewellery shopping with intuitive product discovery, virtual AR try-on and secure purchase experiences.</p>
+            </div>
+            <span class="cs-next__cta" aria-hidden="true">Read next <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

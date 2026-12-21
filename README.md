@@ -8,7 +8,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 /
 ├── index.html              Homepage
 ├── about.html              About page (placeholder for now)
-├── case-studies/           One HTML page per case study (Jawhara and Aura are built; the rest are placeholders)
+├── case-studies/           One HTML page per case study (all five are built)
 │   ├── aura.html
 │   ├── bigtapp-ai.html
 │   ├── headache-triage.html
@@ -22,11 +22,13 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 │   ├── case-study.css      Case study pages: sticky section list, content blocks
 │   └── placeholder.css     Temporary styles for placeholder pages
 ├── js/
-│   └── main.js             Site scripts: mobile menu, active list highlight, card hover button
+│   └── main.js             Site scripts: mobile menu, active list highlight, card hover button, screen sliders
 └── assets/
     └── images/             Original PNGs plus WebP versions (full size and ~half size)
         ├── aura/           Images for the Aura case study
         ├── bigtapp/        Images for the BigTapp AI case study
+        ├── gab-a-doc/      Images for the Gab a Doc case study
+        ├── headache-triage/ Images for the Headache Triage case study
         └── jawhara/        Images for the Jawhara case study
 ```
 
@@ -61,6 +63,10 @@ npx serve .
 2. Give each section `id`, `tabindex="-1"` and `data-section`, and each list link `href="#<id>"` and `data-section-link`, in the same order. `main.js` highlights the link for the section in view.
 3. Link `css/case-study.css` after `layout.css` and remove the `placeholder.css` link.
 4. Put the page's images in `assets/images/<name>/`.
+
+## Screen sliders
+
+`case-studies/gab-a-doc.html` shows each role's screens in a slider. Each slider is one `[data-slider]` block with its own list of slides, so screens can't move between sliders. To add or reorder screens, edit the `<li data-slider-slide>` items in that block and update the total in its counter (`01 / 03`). The slider starts on the first screen; the buttons, arrow keys and touch swipes move one screen at a time. Without JavaScript all screens show stacked.
 
 ## Images
 
