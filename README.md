@@ -7,7 +7,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 ```
 /
 ├── index.html              Homepage
-├── about.html              About page (placeholder for now)
+├── about.html              About page
 ├── case-studies/           One HTML page per case study (all five are built)
 │   ├── aura.html
 │   ├── bigtapp-ai.html
@@ -19,12 +19,13 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 │   ├── base.css            Reset, element defaults, focus styles, shared text styles
 │   ├── layout.css          Container, site header and site footer (shared by every page)
 │   ├── home.css            Homepage sections: hero, selected works, about
-│   ├── case-study.css      Case study pages: sticky section list, content blocks
-│   └── placeholder.css     Temporary styles for placeholder pages
+│   ├── about.css           About page sections: intro, experience, what I do, tools
+│   └── case-study.css      Case study pages: sticky section list, content blocks
 ├── js/
 │   └── main.js             Site scripts: mobile menu, active list highlight, card hover button, screen sliders
 └── assets/
     └── images/             Original PNGs plus WebP versions (full size and ~half size)
+        ├── about/          Photo and tool icons for the About page
         ├── aura/           Images for the Aura case study
         ├── bigtapp/        Images for the BigTapp AI case study
         ├── gab-a-doc/      Images for the Gab a Doc case study
@@ -61,7 +62,7 @@ npx serve .
 
 1. Copy the structure of `case-studies/jawhara.html`: the left column holds the Back to work link and the section list, the right column holds the sections.
 2. Give each section `id`, `tabindex="-1"` and `data-section`, and each list link `href="#<id>"` and `data-section-link`, in the same order. `main.js` highlights the link for the section in view.
-3. Link `css/case-study.css` after `layout.css` and remove the `placeholder.css` link.
+3. Link `css/case-study.css` after `layout.css`, in place of any page-specific stylesheet.
 4. Put the page's images in `assets/images/<name>/`.
 
 ## Screen sliders

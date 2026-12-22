@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Neha | Neha Chandran T K</title>
+  <meta name="description" content="About Neha Chandran T K, a UI/UX and product designer from Kerala: background, experience, skills and tools.">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/placeholder.css">
+  <link rel="stylesheet" href="css/about.css">
 
   <script src="js/main.js" defer></script>
 </head>
@@ -31,7 +32,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
           <li><a class="site-nav__link link-underline" href="index.html#work">Work</a></li>
-          <li><a class="site-nav__link link-underline" href="about.html">About</a></li>
+          <li><a class="site-nav__link link-underline" href="about.html" aria-current="page">About</a></li>
           <li><a class="site-nav__link link-underline" href="https://drive.google.com/file/d/1CwaM9WpXOGFaaFWJvlVLh9lsihtPybqE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </nav>
@@ -39,17 +40,116 @@
     <div class="menu-overlay" data-menu-overlay></div>
   </header>
 
-  <!-- Placeholder: replace this main element with the full page design. -->
-  <main id="main" class="placeholder">
-    <div class="container">
-      <p class="eyebrow">About</p>
-      <h1 class="placeholder__title">About Neha</h1>
-      <p class="placeholder__text">This page is coming soon.</p>
-      <a class="text-link placeholder__back" href="index.html#about">
-        <svg class="text-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="text-link__label">Back to home</span>
-      </a>
-    </div>
+  <main id="main">
+    <!-- Intro -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="intro__grid">
+          <div class="intro__photo">
+            <picture>
+              <source type="image/webp" srcset="assets/images/about/neha-at-desk-440.webp 440w, assets/images/about/neha-at-desk.webp 880w" sizes="(min-width: 1440px) 440px, (min-width: 1024px) 31vw, (min-width: 480px) 440px, 100vw">
+              <img src="assets/images/about/neha-at-desk.png" width="880" height="1000" alt="Neha sitting at a wooden desk, working on a red iMac" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="intro__content">
+            <h1 class="about-heading" id="intro-title">Hi, I’m Neha!</h1>
+            <p class="intro__tagline">I bring designs to life on screens and in physical spaces.</p>
+            <div class="intro__body">
+              <p>I’m a UI/UX and Product Designer who grew up in Kerala, with a passion for turning complex problems into simple, thoughtful experiences. I enjoy understanding how people interact with digital products, exploring different possibilities, and finding ways to make everyday interactions easier and more intuitive.</p>
+              <p>My approach combines research, creativity, and attention to detail. Whether I’m working on a healthcare platform, an AI-powered product, or a website, I focus on creating experiences that work well for people while supporting business goals.</p>
+              <p>When I’m away from my screen, you’ll probably find me:</p>
+              <ul class="intro__list">
+                <li>Playing with my cats</li>
+                <li>Getting lost in an interesting novel</li>
+                <li>Taking care of my plants</li>
+                <li>Cleaning and organizing my space (yes, I find it oddly satisfying!)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 class="about-heading" id="experience-title">Experience</h2>
+        <ol class="experience__list">
+          <li class="experience__item">
+            <p class="experience__dates"><time datetime="2025-02">Feb 2025</time> - <time datetime="2026-11">Nov 2026</time></p>
+            <div class="experience__job">
+              <h3 class="experience__role">Associate Software Engineer - Design</h3>
+              <p class="experience__company">Cabot Technology Solutions</p>
+            </div>
+            <p class="experience__desc">Designed web platforms and website redesigns, from product discovery to final UI, for Aura, BigTapp AI, Headache Triage and Gab a Doc.</p>
+          </li>
+          <li class="experience__item">
+            <p class="experience__dates"><time datetime="2023-12">Dec 2023</time> - <time datetime="2024-12">Dec 2024</time></p>
+            <div class="experience__job">
+              <h3 class="experience__role">Level 1 UI/UX Designer</h3>
+              <p class="experience__company">Code and Hue Pvt. Ltd.</p>
+            </div>
+            <p class="experience__desc">Designed e-commerce and enterprise websites as part of a design team.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- What I do -->
+    <section class="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="about-heading" id="skills-title">What I do</h2>
+        <ul class="skills__list">
+          <li class="skills__item">UI design</li>
+          <li class="skills__item">UX research</li>
+          <li class="skills__item">Product design</li>
+          <li class="skills__item">Web &amp; mobile app design</li>
+          <li class="skills__item">AI-assisted design</li>
+          <li class="skills__item">Design systems</li>
+          <li class="skills__item">Prototyping</li>
+          <li class="skills__item">Interaction design</li>
+          <li class="skills__item">Accessibility</li>
+          <li class="skills__item">Webflow development</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <h2 class="about-heading" id="tools-title">Tools</h2>
+        <ul class="tools__list">
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/figma.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>Figma</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/claude.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>Claude</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/chatgpt.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>ChatGPT</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/lovable.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>Lovable</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/webflow.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>Webflow</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/framer.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+            <span>Framer</span>
+          </li>
+          <li class="tools__item">
+            <img class="tools__icon" src="assets/images/about/adobe-creative-cloud.png" width="120" height="117" alt="" loading="lazy" decoding="async">
+            <span>Adobe Creative Cloud</span>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -68,7 +168,7 @@
             <h3 class="footer-nav__title eyebrow">Explore</h3>
             <ul class="footer-nav__list">
               <li><a class="link-underline" href="index.html#work">Work</a></li>
-              <li><a class="link-underline" href="about.html">About</a></li>
+              <li><a class="link-underline" href="about.html" aria-current="page">About</a></li>
               <li><a class="link-underline" href="https://drive.google.com/file/d/1CwaM9WpXOGFaaFWJvlVLh9lsihtPybqE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
