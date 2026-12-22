@@ -1,0 +1,265 @@
+/* ==========================================================================
+   About page: intro, experience, what I do, tools
+   Measured from the 1440px Figma About page.
+   ========================================================================== */
+
+/* Large headings: the page title and the title of each section */
+.about-heading {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-2xl);
+  letter-spacing: var(--tracking-heading);
+}
+
+/* --------------------------------------------------------------------------
+   Intro
+   -------------------------------------------------------------------------- */
+
+.intro {
+  padding-top: 3.5rem;      /* 56px below the header */
+}
+
+.intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440fr) minmax(0, 751fr);
+  column-gap: clamp(3rem, 6.1806vw, 5.5625rem); /* 89px at 1440px */
+  align-items: start;
+  padding-bottom: 4.9375rem; /* 79px above the divider */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro__photo img {
+  width: 100%;
+  aspect-ratio: 440 / 500;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.intro__tagline {
+  margin-top: 0.8125rem;    /* 13px */
+  font-size: var(--text-tagline);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tagline);
+  letter-spacing: var(--tracking-tight);
+}
+
+.intro__body {
+  margin-top: 2.4375rem;    /* 39px */
+}
+
+.intro__body > * + * {
+  margin-top: var(--leading-base); /* one blank line */
+}
+
+.intro__list {
+  padding-left: 1.5rem;     /* text starts 24px in */
+  list-style: disc;
+}
+
+/* --------------------------------------------------------------------------
+   Experience
+   -------------------------------------------------------------------------- */
+
+.experience {
+  padding-top: 4rem;        /* 64px */
+}
+
+.experience__list {
+  margin-top: 0.375rem;     /* 6px, plus the first row's own padding */
+}
+
+.experience__item {
+  display: grid;
+  grid-template-columns: minmax(11rem, 241fr) minmax(0, 439fr) minmax(0, 600fr); /* 11rem keeps the dates on one line */
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.experience__item:first-child {
+  padding-block: 1.5625rem 1.4375rem; /* sits 1px lower in the design */
+}
+
+.experience__dates {
+  padding-top: 0.375rem;    /* lines up with the role */
+  padding-right: 1.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  letter-spacing: var(--tracking-dates);
+  color: var(--color-text-secondary);
+}
+
+.experience__job {
+  padding-right: 1.5rem;
+}
+
+.experience__role {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.75rem;     /* 28px */
+  letter-spacing: var(--tracking-tight);
+}
+
+.experience__company {
+  margin-top: 0.3125rem;    /* 5px */
+  color: var(--color-text-secondary);
+}
+
+.experience__desc {
+  padding-top: 0.25rem;     /* lines up with the role */
+}
+
+/* --------------------------------------------------------------------------
+   What I do
+   -------------------------------------------------------------------------- */
+
+.skills {
+  padding-top: 5rem;        /* 80px */
+}
+
+.skills__list {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;   /* first five skills on the left, the rest on the right */
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: clamp(3rem, 5.5556vw, 5rem);
+  margin-top: 1.125rem;     /* 18px */
+}
+
+.skills__item {
+  padding-block: 1.40625rem; /* 76px rows including the divider */
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Tools
+   -------------------------------------------------------------------------- */
+
+.tools {
+  padding-block: 5rem;      /* 80px */
+}
+
+.tools__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 180fr)) minmax(max-content, 200fr);
+  margin-top: 2.625rem;     /* 42px */
+}
+
+.tools__icon {
+  width: 2.5rem;            /* 40px */
+}
+
+.tools__item {
+  display: grid;
+  grid-template-rows: 2.5rem auto;
+  row-gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet and below
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 63.9375rem) {
+  .intro__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .intro__photo {
+    max-width: 27.5rem;     /* 440px */
+  }
+
+  /* Dates on the left; role, company and description stacked on the right */
+  .experience__item {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .experience__job {
+    padding-right: 0;
+  }
+
+  .experience__desc {
+    grid-column: 2;
+    padding-top: 0.75rem;
+  }
+
+  .skills,
+  .tools {
+    padding-top: 4rem;
+  }
+
+  .tools {
+    padding-bottom: 4rem;
+  }
+
+  .tools__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 47.9375rem) {
+  .intro {
+    padding-top: 2rem;
+  }
+
+  .intro__grid {
+    row-gap: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .intro__tagline {
+    margin-top: 0.5rem;
+  }
+
+  .intro__body {
+    margin-top: 1.5rem;
+  }
+
+  .experience {
+    padding-top: 3rem;
+  }
+
+  .experience__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience__dates {
+    padding: 0 0 0.5rem;
+  }
+
+  .experience__desc {
+    grid-column: 1;
+  }
+
+  .skills,
+  .tools {
+    padding-top: 3.5rem;
+  }
+
+  .tools {
+    padding-bottom: 3.5rem;
+  }
+
+  .skills__list {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    margin-top: 0.75rem;
+  }
+
+  .skills__item {
+    padding-block: 1rem;
+  }
+
+  .tools__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1.75rem;
+  }
+}

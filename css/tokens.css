@@ -50,6 +50,8 @@
   --text-about: 1.0625rem; /* 17px: About paragraphs (measured from the design) */
   --text-lg: 1.25rem;     /* 20px: section labels, hero greeting */
   --text-xl: 1.75rem;     /* 28px: card titles, about heading, footer heading */
+  --text-tagline: 1.5rem; /* 24px: About page tagline */
+  --text-2xl: 2.25rem;    /* 36px: About page headings */
   --text-display: 3rem;   /* 48px: hero title */
 
   --leading-xs: 1.125rem; /* 18px */
@@ -57,6 +59,8 @@
   --leading-base: 1.5rem; /* 24px */
   --leading-lg: 1.875rem; /* 30px */
   --leading-xl: 2.5rem;   /* 40px */
+  --leading-tagline: 2rem; /* 32px */
+  --leading-2xl: 2.75rem; /* 44px */
   --leading-display: 3.125rem; /* 50px */
   --leading-relaxed: 1.7;  /* ~29px at 17px */
 
@@ -64,6 +68,8 @@
   --tracking-tight: -0.011em;    /* 28px headings */
   --tracking-tighter: -0.012em; /* hero title */
   --tracking-greeting: -0.024em;
+  --tracking-heading: -0.022em; /* About page headings */
+  --tracking-dates: 0.03em;     /* About page job dates */
 
   /* Layout */
   --container-max: 80rem;  /* 1280px content width */
@@ -104,6 +110,10 @@
     --section-space-end: 3.5rem;
     --text-xl: 1.375rem;      /* 22px */
     --leading-xl: 1.875rem;   /* 30px */
+    --text-tagline: 1.25rem;  /* 20px */
+    --leading-tagline: 1.75rem;
+    --text-2xl: 1.75rem;      /* 28px */
+    --leading-2xl: 2.25rem;
     --text-display: 2.25rem;  /* 36px */
     --leading-display: 2.5rem;
   }
