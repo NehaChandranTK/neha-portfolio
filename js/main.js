@@ -7,6 +7,8 @@
    3. Moving the "View case study" button smoothly with the cursor over a card image.
    4. Screen sliders on case studies (one screen at a time, with buttons,
       swipe and arrow keys). Without JavaScript all screens show, stacked.
+   5. The current year in the footer copyright line. Without JavaScript the
+      year written in the HTML shows.
    ========================================================================== */
 
 (function () {
@@ -338,9 +340,19 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     5. Current year in the footer
+     ------------------------------------------------------------------------ */
+
+  function initCurrentYear() {
+    var year = document.querySelector("[data-current-year]");
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
   initMobileMenu();
   initActiveLinks("[data-work-link]", "[data-work-card]");
   initActiveLinks("[data-section-link]", "[data-section]");
   initCardCursor();
   initSliders();
+  initCurrentYear();
 })();
