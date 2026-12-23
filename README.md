@@ -8,6 +8,7 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 /
 ├── index.html              Homepage
 ├── about.html              About page
+├── favicon.ico             Browser tab icon (kept in the root, where browsers look for it)
 ├── case-studies/           One HTML page per case study (all five are built)
 │   ├── aura.html
 │   ├── bigtapp-ai.html
@@ -24,7 +25,8 @@ Personal UI/UX and product design portfolio of Neha Chandran T K, built with pla
 ├── js/
 │   └── main.js             Site scripts: mobile menu, active list highlight, card hover button, screen sliders
 └── assets/
-    └── images/             Original PNGs plus WebP versions (full size and ~half size)
+    ├── icons/              Favicon PNGs, Apple touch icon, Android icons and web manifest
+    └── images/             Original PNGs plus WebP versions (full size and ~half size); og-image.png is the social sharing image
         ├── about/          Photo and tool icons for the About page
         ├── aura/           Images for the Aura case study
         ├── bigtapp/        Images for the BigTapp AI case study
