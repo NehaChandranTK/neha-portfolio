@@ -1,0 +1,10 @@
+# Files Cloudflare publishes from the repo root (used by wrangler.jsonc).
+# Ignore everything, then allow only the website files.
+/*
+!/index.html
+!/about.html
+!/case-studies/
+!/css/
+!/js/
+!/assets/
+.DS_Store

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developers.cloudflare.com/schemas/wrangler/latest.json",
+  "name": "neha-portfolio",
+  "compatibility_date": "2026-12-22",
+  // The website files sit in the repo root. .assetsignore lists what gets published.
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
